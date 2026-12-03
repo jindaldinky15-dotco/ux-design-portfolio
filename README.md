@@ -1,8 +1,8 @@
 # Dinky Jindal — UX/UI Design Portfolio
 
-**Live site → https://jindaldinky15-dotco.github.io/ux-design-portfolio/**
+**Live site → https://dinky-jindal.vercel.app/**
 
-The source code of my portfolio website. It is built with [Astro](https://astro.build) and published for free on GitHub Pages. Every time a change is saved to the `main` branch, the live site updates itself in about two minutes.
+The source code of my portfolio website. It is built with [Astro](https://astro.build) and hosted for free on [Vercel](https://vercel.com). Every time a change is saved to the `main` branch, Vercel rebuilds and publishes the site in under a minute.
 
 ---
 
@@ -71,8 +71,9 @@ Edit `src/config/site.ts`. Paste your LinkedIn or Medium address between the quo
 
 ## How publishing works
 
-- **GitHub** stores the code. The `.github/workflows/deploy.yml` file tells GitHub to build and publish the site after every change to `main`.
-- To check a deploy: open the **Actions** tab in the repository. Green tick = live. Red cross = something in the last change broke the build — open it to see which file and line.
+- **GitHub** stores the code. **Vercel** watches the `main` branch and publishes every change automatically.
+- To check a deploy: open your project at [vercel.com](https://vercel.com) → **Deployments**, or look for the green tick next to the latest commit on GitHub. A red cross means something in the last change broke the build — open it to see which file and line.
+- `.github/workflows/deploy.yml` is a backup copy on GitHub Pages; it can be removed if you only want Vercel.
 - No database, no server, no API keys, no monthly cost.
 
 ## Working on your own computer (optional)
