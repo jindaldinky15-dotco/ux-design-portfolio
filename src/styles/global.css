@@ -1,20 +1,22 @@
 /* ───────────────────────────────────────────────
    Design system — "Light box"
-   Warm film-paper background, ink text, one signal
-   colour (contrast blue). Mono annotations borrow
-   the labelling language of medical imaging.
+   White background, navy ink text, steel-blue
+   accent, light-blue panels and blush highlights.
    ─────────────────────────────────────────────── */
 :root {
-  --paper: #f3f0e8;
-  --paper-2: #e9e4d8;
-  --paper-3: #ddd6c6;
-  --ink: #15161a;
-  --ink-2: #47443e;
-  --ink-3: #6c675e;
-  --line: #cfc7b5;
-  --signal: #1f3bd6;
+  --paper: #ffffff;
+  --paper-2: #eaf4fd;
+  --paper-3: #d6e8f8;
+  --ink: #1e2a36;
+  --ink-2: #3c4a57;
+  --ink-3: #66788a;
+  --line: #d7e2ec;
+  --signal: #3f78ad;
   --signal-ink: #ffffff;
-  --signal-soft: #dfe3fb;
+  --signal-soft: #eaf4fd;
+  --sky: #a9d1f5;
+  --mist: #eaf4fd;
+  --blush: #fce9ea;
   --film: #0e1114;
   --lime: #c3f400;
   --lime-ink: #1f2800;
@@ -302,4 +304,47 @@ a:hover {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Contact band on every page: navy with a sky highlight */
+body:has(.contact) .contact {
+  background: var(--ink);
+  color: #fff;
+  border-top: 0;
+}
+body:has(.contact) .contact .label {
+  color: #9fb3c6;
+}
+body:has(.contact) .contact h2 em {
+  color: var(--sky);
+}
+body:has(.contact) .contact .email {
+  color: #fff;
+}
+body:has(.contact) .contact .email-row {
+  border-bottom-color: rgb(255 255 255 / 0.25);
+}
+body:has(.contact) .contact .copy {
+  background: transparent;
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.3);
+}
+body:has(.contact) .contact .links .btn {
+  border: 0;
+  box-shadow: none;
+  transform: none;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+}
+body:has(.contact) .contact .links li:nth-child(1) .btn {
+  background: var(--sky);
+  color: var(--ink);
+}
+body:has(.contact) .contact .links li:nth-child(2) .btn {
+  background: #fff;
+  color: var(--ink);
+}
+body:has(.contact) .contact .links .btn:hover {
+  background: #fff;
+  color: var(--ink);
 }

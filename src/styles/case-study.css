@@ -101,14 +101,14 @@
 }
 .cs-tldr div {
   position: relative;
-  background: var(--film);
-  color: #e9e6de;
+  background: var(--ink);
+  color: #eaf4fd;
   border-radius: 14px;
   padding: var(--s-5);
   min-height: 12rem;
 }
 .cs-tldr .label {
-  color: var(--lime);
+  color: var(--sky);
   margin-bottom: var(--s-3);
 }
 .cs-tldr p:last-child {

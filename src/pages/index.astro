@@ -254,48 +254,6 @@ const nb = (s: string) => (s ?? '').replace(/-/g, '\u2011');
     border-bottom: 1px solid var(--line);
     height: 1px;
   }
-  /* Contact on the homepage: an ink band with a sky highlight */
-  body:has(.home-page) .contact {
-    background: var(--ink);
-    color: #fff;
-    border-top: 0;
-  }
-  body:has(.home-page) .contact .label {
-    color: #9fb3c6;
-  }
-  body:has(.home-page) .contact h2 em {
-    color: var(--sky);
-  }
-  body:has(.home-page) .contact .email {
-    color: #fff;
-  }
-  body:has(.home-page) .contact .email-row {
-    border-bottom-color: rgb(255 255 255 / 0.25);
-  }
-  body:has(.home-page) .contact .copy {
-    background: transparent;
-    color: #fff;
-    border-color: rgb(255 255 255 / 0.3);
-  }
-  body:has(.home-page) .contact .links .btn {
-    border: 0;
-    box-shadow: none;
-    transform: none;
-    background: rgb(255 255 255 / 0.08);
-    color: #fff;
-  }
-  body:has(.home-page) .contact .links li:nth-child(1) .btn {
-    background: var(--sky);
-    color: var(--ink);
-  }
-  body:has(.home-page) .contact .links li:nth-child(2) .btn {
-    background: #fff;
-    color: var(--ink);
-  }
-  body:has(.home-page) .contact .links .btn:hover {
-    background: #fff;
-    color: var(--ink);
-  }
   body:has(.home-page) .site-footer {
     background: var(--ink);
     color: #c9d4de;
