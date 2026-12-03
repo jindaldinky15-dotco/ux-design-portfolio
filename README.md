@@ -1,5 +1,7 @@
 # Dinky Jindal — UX/UI Design Portfolio
 
+**Live site → https://jindaldinky15-dotco.github.io/ux-design-portfolio/**
+
 The source code of my portfolio website. It is built with [Astro](https://astro.build) and published for free on GitHub Pages. Every time a change is saved to the `main` branch, the live site updates itself in about two minutes.
 
 ---
