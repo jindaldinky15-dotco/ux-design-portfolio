@@ -13,34 +13,63 @@
   "photoAlt": "Dinky Jindal sitting at a café table with arms folded, smiling slightly at the camera.",
   "photoCaption": "Fig. — Dinky, Mysuru",
   "title": "Dinky Jindal — UI/UX & Product Designer",
-  "description": "UI/UX and product designer with a background in radiology and clinical teaching. I design products that turn complex health data and workflows into a clear next step.",
+  "description": "UI/UX and product designer based in Mysuru, India. I design clear, easy-to-use products, from first sketch to finished interface.",
   "hero": {
-    "line1": "Shaped by healthcare.",
-    "line2": "Now designing",
-    "line3": "for",
+    "line1": "I design",
+    "line2": "clear, calm",
+    "line3": "products for",
     "highlight": "people.",
-    "intro": "I'm Dinky. I studied and taught **radiology**, and now I design products that turn dense health data into **a clear next step**.",
+    "intro": "I'm Dinky, a UI/UX designer. I turn complicated information into screens that are **easy to read** and **easy to act on**.",
     "stickers": [
-      { "text": "Hi, I'm Dinky", "color": "lime" },
-      { "text": "radiology → UX", "color": "blue" },
-      { "text": "Mysuru, India", "color": "paper" }
+      {
+        "text": "Hi, I'm Dinky",
+        "color": "lime"
+      },
+      {
+        "text": "UI/UX designer",
+        "color": "blue"
+      },
+      {
+        "text": "Mysuru, India",
+        "color": "paper"
+      }
     ]
   },
   "readout": [
-    { "label": "Now", "value": "UI/UX Design with Gen AI · IIT Roorkee" },
-    { "label": "Before", "value": "Bachelor’s in Radiology · Lecturer" },
-    { "label": "Focus", "value": "Health, wellness and data-heavy products" },
-    { "label": "Based in", "value": "Mysuru, India" }
+    {
+      "label": "Now",
+      "value": "UI/UX Design with Gen AI · IIT Roorkee"
+    },
+    {
+      "label": "Focus",
+      "value": "Mobile apps and data-heavy products"
+    },
+    {
+      "label": "Strengths",
+      "value": "Clear hierarchy, simple flows, design systems"
+    },
+    {
+      "label": "Based in",
+      "value": "Mysuru, India"
+    }
   ],
   "workTitle": "Selected work.",
   "workNote": "Next case study in progress",
   "about": {
-    "title": "From the imaging room to interface design.",
-    "lead": "Radiology taught me to look closely and explain clearly. I bring both to design.",
-    "thenTitle": "Then — imaging room",
-    "then": ["Hospital imaging workflows", "Teaching radiology to students", "Medical data research"],
-    "nowTitle": "Now — design",
-    "now": ["User flows and wireframes", "Interfaces for health data", "Design systems"]
+    "title": "How I work.",
+    "lead": "I look closely, then explain clearly. Both are habits I built as a lecturer.",
+    "thenTitle": "Before design",
+    "then": [
+      "Watching how teams hand work to each other",
+      "Teaching complex topics to students",
+      "Supporting data research"
+    ],
+    "nowTitle": "Now",
+    "now": [
+      "User flows and wireframes",
+      "Clear, data-heavy interfaces",
+      "Design systems"
+    ]
   },
   "contactHeadline": "Have a complicated product",
   "contactHighlight": "that needs to read simply?",

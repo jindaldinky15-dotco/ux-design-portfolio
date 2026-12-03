@@ -26,7 +26,7 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
 const hero = site.hero;
 const stickers = (hero.stickers ?? []).filter((s) => s.text);
 const about = site.about;
-// Keep words like "X-rays" together on one line
+// Keep hyphenated words together on one line
 const nb = (s: string) => (s ?? '').replace(/-/g, '\u2011');
 ---
 
@@ -36,7 +36,7 @@ const nb = (s: string) => (s ?? '').replace(/-/g, '\u2011');
     <div class="wrap">
       <div class="lightbox">
         <div class="lb-copy">
-          <p class="label lb-marker">Scan 01 · {site.name} · {site.role}</p>
+          <p class="label lb-marker">{site.name} · {site.role}</p>
           <h1 id="hero-title" class="hero-title">
             {hero.line1 && <span class="line">{nb(hero.line1)}</span>}
             {hero.line2 && <span class="line">{nb(hero.line2)}</span>}
@@ -174,7 +174,7 @@ const nb = (s: string) => (s ?? '').replace(/-/g, '\u2011');
     <div class="wrap">
       <div class="section-head">
         <p class="label">03 — Experience</p>
-        <h2 id="exp-title">Clinical work that shaped how I design.</h2>
+        <h2 id="exp-title">Experience that shapes how I design.</h2>
       </div>
 
       <ol class="timeline">
@@ -218,7 +218,7 @@ const nb = (s: string) => (s ?? '').replace(/-/g, '\u2011');
         <div class="wrap">
           <div class="section-head">
             <p class="label">04 — Writing</p>
-            <h2 id="writing-title">Notes on design, health and learning in public.</h2>
+            <h2 id="writing-title">Notes on design and learning in public.</h2>
           </div>
           <div class="posts">
             {writing.map((post) => (

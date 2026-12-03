@@ -1,18 +1,18 @@
 {
   "strengths": [
     {
-      "title": "I read complex systems",
-      "body": "A year inside a high-volume hospital imaging department showed me how patients, clinicians and diagnostic teams hand work to each other, and how much quiet coordination that takes.",
-      "source": "Radiology internship, JSS Hospital"
+      "title": "I notice how systems really work",
+      "body": "A year in a busy hospital department taught me to watch how people hand work to each other, and where it slows down.",
+      "source": "Internship, JSS Hospital"
     },
     {
       "title": "I make the complicated explainable",
-      "body": "As a lecturer I turned radiological concepts and imaging procedures into clear, structured explanations students could act on. Good interfaces do the same job.",
+      "body": "As a lecturer I turned dense topics into clear, step-by-step explanations. Good interfaces do the same job.",
       "source": "Lecturer, Sigma College"
     },
     {
       "title": "I am comfortable with data",
-      "body": "Two years supporting research on medical data management, and active participation in the OHDSI global health-data community.",
+      "body": "Two years supporting data management on research projects, and part of the OHDSI open data-science community.",
       "source": "Research & OHDSI community"
     }
   ],
@@ -69,7 +69,14 @@
     "Accessibility awareness",
     "Workflow optimisation"
   ],
-  "tools": ["Figma", "FigJam", "Framer", "Canva", "HTML", "CSS"],
+  "tools": [
+    "Figma",
+    "FigJam",
+    "Framer",
+    "Canva",
+    "HTML",
+    "CSS"
+  ],
   "learning": [
     "UI/UX design with generative AI — IIT Roorkee",
     "Writing and critical reading — MA English, IGNOU"
