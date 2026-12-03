@@ -3,9 +3,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeFigures from './src/plugins/rehype-figures.mjs';
 
-// SITE_URL and BASE_PATH are filled in automatically by the GitHub deploy
-// workflow (.github/workflows/deploy.yml). You never need to edit them.
-const site = process.env.SITE_URL || 'http://localhost:4321';
+// The site address is filled in automatically by the host (Vercel sets
+// VERCEL_PROJECT_PRODUCTION_URL). You never need to edit these.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const site = process.env.SITE_URL || (vercelUrl ? `https://${vercelUrl}` : 'http://localhost:4321');
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
