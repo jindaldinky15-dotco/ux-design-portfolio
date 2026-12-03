@@ -1,5 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+// Your photo — replace src/assets/dinky-jindal.jpg to change it
+import portrait from '../assets/dinky-jindal.jpg';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import WritingCard from '../components/WritingCard.astro';
@@ -105,7 +108,17 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
           </p>
         </div>
 
-        <aside class="facts" aria-label="Skills and tools" data-reveal>
+        <aside class="facts" aria-label="Photo, skills and tools" data-reveal>
+          <figure class="portrait">
+            <span class="corner" aria-hidden="true">R</span>
+            <Image
+              src={portrait}
+              alt="Dinky Jindal sitting at a café table with arms folded, smiling slightly at the camera."
+              widths={[320, 480, 600]}
+              sizes="(min-width: 60rem) 26rem, 100vw"
+            />
+            <figcaption class="label">Fig. — Dinky, Mysuru</figcaption>
+          </figure>
           <div>
             <p class="label">Skills</p>
             <ul class="chips">{skills.map((s) => <li>{s}</li>)}</ul>
@@ -415,6 +428,33 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
   }
   .facts .label {
     margin-bottom: var(--s-3);
+  }
+  .portrait {
+    position: relative;
+    margin: 0;
+    background: var(--film);
+    padding: var(--s-3) var(--s-3) var(--s-2);
+    border-radius: var(--radius);
+    max-width: 26rem;
+  }
+  .portrait :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .portrait .corner {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+  .portrait figcaption {
+    color: #9aa3ad;
+    margin: var(--s-2) 0 0;
   }
   .plain {
     margin: 0;

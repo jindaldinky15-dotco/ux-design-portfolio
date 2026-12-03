@@ -63,6 +63,10 @@ Use `order:` to choose its position on the homepage (1 = first).
 
 Upload the new PDF to `public/resume/` with **exactly** the name `Dinky-Jindal-Resume.pdf` (GitHub will replace the old one). If your experience changed, also update `src/data/profile.ts`.
 
+## Change your photo
+
+Upload a new photo to `src/assets/` with **exactly** the name `dinky-jindal.jpg` (JPG, portrait, at least 800 px wide looks best). It's cropped to a 4:5 frame automatically.
+
 ## Update contact details or links
 
 Edit `src/config/site.ts`. Paste your LinkedIn or Medium address between the quotes. A link left empty (`''`) is hidden automatically.
