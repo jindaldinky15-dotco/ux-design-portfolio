@@ -1,0 +1,150 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
+import { url } from '../../config/site';
+import '../../styles/case-study.css';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects.length > 1 ? projects[(i + 1) % projects.length] : undefined },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next?: CollectionEntry<'projects'>;
+}
+
+const { project, next } = Astro.props;
+const d = project.data;
+const { Content, headings } = await render(project);
+const toc = headings.filter((h) => h.depth === 2);
+const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'png' });
+
+const meta = [
+  { k: 'My role', v: d.role },
+  { k: 'Timeline', v: d.timeline },
+  { k: 'Platform', v: d.platform },
+  { k: 'Team', v: d.team },
+  { k: 'Tools', v: d.tools.join(', ') },
+  { k: 'Project type', v: d.context ? `${d.type} · ${d.context}` : d.type },
+].filter((m) => m.v);
+---
+
+<Base title={`${d.title} — case study`} description={d.summary} image={og.src} type="article">
+  <article class="cs">
+    <header class="cs-head wrap">
+      <a class="back" href={`${url('')}#work`}><Icon name="arrow-left" /> All work</a>
+      <ul class="chips" aria-label="Categories">{d.tags.map((t) => <li>{t}</li>)}</ul>
+      <h1>
+        <span class="cs-name">{d.title}</span>
+        {d.headline}
+      </h1>
+      <p class="cs-summary">{d.summary}</p>
+      {
+        d.statusNote && (
+          <p class="cs-status">
+            <span class="label">Honest status</span> {d.statusNote}
+          </p>
+        )
+      }
+      <dl class="cs-meta">
+        {
+          meta.map((m) => (
+            <div>
+              <dt class="label">{m.k}</dt>
+              <dd>{m.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <div class="cs-cover wrap">
+      <div class="cs-cover-frame">
+        <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600, 2000]} sizes="(min-width: 82rem) 80rem, 100vw" loading="eager" />
+      </div>
+    </div>
+
+    <section class="cs-tldr wrap" aria-label="Summary">
+      <div>
+        <p class="label">The problem</p>
+        <p>{d.tldr.problem}</p>
+      </div>
+      <div>
+        <p class="label">What I did</p>
+        <p>{d.tldr.did}</p>
+      </div>
+      <div>
+        <p class="label">What came of it</p>
+        <p>{d.tldr.outcome}</p>
+      </div>
+    </section>
+
+    <div class="cs-layout wrap">
+      {
+        toc.length > 2 && (
+          <nav class="cs-toc" aria-label="On this page">
+            <p class="label">On this page</p>
+            <ol>
+              {toc.map((h, i) => (
+                <li>
+                  <a href={`#${h.slug}`} data-toc={h.slug}>
+                    <span class="n">{String(i + 1).padStart(2, '0')}</span>
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+      <div class="cs-body prose">
+        <Content />
+      </div>
+    </div>
+
+    {
+      next && (
+        <aside class="cs-next wrap" aria-label="Next case study">
+          <a href={url(`work/${next.id}/`)}>
+            <span class="label">Next case study</span>
+            <span class="next-title">{next.data.title}: {next.data.headline}</span>
+            <Icon name="arrow-right" />
+          </a>
+        </aside>
+      )
+    }
+  </article>
+
+  <Contact />
+</Base>
+
+<script>
+  // Highlight the current section in the table of contents.
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc]');
+  const map = new Map<string, HTMLAnchorElement>();
+  links.forEach((a) => map.set(a.dataset.toc!, a));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((l) => l.removeAttribute('aria-current'));
+          map.get(e.target.id)?.setAttribute('aria-current', 'true');
+        }
+      });
+    },
+    { rootMargin: '-20% 0px -70% 0px' },
+  );
+  map.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+</script>

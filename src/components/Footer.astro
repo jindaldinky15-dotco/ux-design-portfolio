@@ -1,0 +1,121 @@
+---
+import { site, url } from '../config/site';
+import { getCollection } from 'astro:content';
+
+const writing = await getCollection('writing', ({ data }) => !data.draft);
+const home = url('');
+const year = new Date().getFullYear();
+
+const socials = [
+  { label: 'LinkedIn', href: site.linkedin },
+  { label: 'Medium', href: site.medium },
+  { label: 'Behance', href: site.behance },
+  { label: 'Dribbble', href: site.dribbble },
+].filter((s) => s.href);
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="sign">
+      <p class="name">{site.name}</p>
+      <p class="note">
+        Made in Mysuru, India, by someone who learned to look closely on X-ray film.<br />
+        Set in Fraunces, Inter &amp; IBM Plex Mono.
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <p class="label">Site</p>
+      <ul>
+        <li><a href={`${home}#work`}>Work</a></li>
+        <li><a href={`${home}#about`}>About</a></li>
+        {writing.length > 0 && <li><a href={`${home}#writing`}>Writing</a></li>}
+        <li><a href={url('resume/')}>Résumé</a></li>
+        <li><a href={`${home}#contact`}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <p class="label">Elsewhere</p>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} rel="me noopener" target="_blank">
+                {s.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="wrap base">
+    <p>© {year} {site.name}</p>
+    <a href="#main" class="top">Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--film);
+    color: #e9e5dc;
+    padding-block: var(--s-8) var(--s-5);
+  }
+  .grid {
+    display: grid;
+    gap: var(--s-7);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: 2fr 1fr 1.3fr;
+    }
+  }
+  .name {
+    font-family: var(--serif);
+    font-size: var(--t-xl);
+    margin-bottom: var(--s-3);
+  }
+  .note {
+    color: #a9a49a;
+    font-size: var(--t-sm);
+  }
+  .label {
+    color: #a9a49a;
+    margin-bottom: var(--s-3);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-1);
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .base {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    margin-top: var(--s-8);
+    padding-top: var(--s-4);
+    border-top: 1px solid #2a2e33;
+    font-family: var(--mono);
+    font-size: var(--t-xs);
+    color: #a9a49a;
+  }
+  .base p {
+    margin: 0;
+  }
+</style>

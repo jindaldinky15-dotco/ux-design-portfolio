@@ -1,0 +1,530 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import WritingCard from '../components/WritingCard.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import { site, url } from '../config/site';
+import { strengths, experience, education, skills, tools, learning } from '../data/profile';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<Base>
+  <!-- ───────── HERO ───────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="label">{site.name} — {site.role}</p>
+        <p class="label status"><span class="pulse" aria-hidden="true"></span>{site.availability}</p>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">
+        <span class="line">Complex health</span>
+        <span class="line">information,</span>
+        <span class="line">made <em>legible.</em></span>
+        <span class="scan" aria-hidden="true"></span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="lead">
+          I'm Dinky, a UI/UX designer who trained and worked in <strong>radiology</strong>. Explaining imaging
+          procedures to students and watching hospital workflows up close taught me how much depends on information being
+          clear. Now I design products that turn dense data into <strong>a clear next step</strong>.
+        </p>
+        <div class="ctas">
+          <a class="btn btn--primary" href="#work" data-dir="down">See selected work <Icon name="arrow-down" /></a>
+          <a class="btn" href={url('resume/')}>View résumé <Icon name="arrow-right" /></a>
+        </div>
+      </div>
+
+      <dl class="readout">
+        <div>
+          <dt class="label">Now</dt>
+          <dd>Executive PG Programme, UI/UX Design with Gen AI · IIT Roorkee</dd>
+        </div>
+        <div>
+          <dt class="label">Before</dt>
+          <dd>Bachelor’s in Radiology · Lecturer &amp; radiological professional</dd>
+        </div>
+        <div>
+          <dt class="label">Focus</dt>
+          <dd>Health, wellness and data-heavy products</dd>
+        </div>
+        <div>
+          <dt class="label">Based in</dt>
+          <dd>{site.location}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ───────── WORK ───────── -->
+  <section id="work" class="section work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">01 — Selected work</p>
+        <h2 id="work-title">Case studies, research first.</h2>
+      </div>
+      <div class="projects">
+        {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+      </div>
+      <p class="more-note label">New case studies are added regularly.</p>
+    </div>
+  </section>
+
+  <!-- ───────── ABOUT ───────── -->
+  <section id="about" class="section about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">02 — About</p>
+        <h2 id="about-title">From the imaging room to interface design.</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="story" data-reveal>
+          <p class="big">
+            I studied radiology, interned in a busy hospital imaging department, and then taught it. Most of that work
+            came down to one thing: helping people understand complex information well enough to act on it.
+          </p>
+          <p>
+            Watching clinical teams, patients and diagnostic staff coordinate around imaging workflows showed me how
+            much depends on information reaching the right person in a form they can use. Teaching added the other half:
+            breaking dense concepts into structured, step-by-step explanations.
+          </p>
+          <p>
+            I love empathising with people, and that is what drew me to UX. I'm now in IIT Roorkee's Executive
+            Postgraduate Programme in UI/UX Design with Generative AI, and studying for an MA in English alongside it. I
+            want to build products that feel calm and trustworthy, especially where health and data meet.
+          </p>
+        </div>
+
+        <aside class="facts" aria-label="Skills and tools" data-reveal>
+          <div>
+            <p class="label">Skills</p>
+            <ul class="chips">{skills.map((s) => <li>{s}</li>)}</ul>
+          </div>
+          <div>
+            <p class="label">Tools</p>
+            <ul class="chips">{tools.map((s) => <li>{s}</li>)}</ul>
+          </div>
+          <div>
+            <p class="label">Currently learning</p>
+            <ul class="plain">{learning.map((s) => <li>{s}</li>)}</ul>
+          </div>
+        </aside>
+      </div>
+
+      <ol class="strengths">
+        {
+          strengths.map((s, i) => (
+            <li data-reveal>
+              <span class="label label--signal">0{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+              <p class="label">{s.source}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ───────── EXPERIENCE ───────── -->
+  <section id="experience" class="section experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">03 — Experience</p>
+        <h2 id="exp-title">Clinical work that shaped how I design.</h2>
+      </div>
+
+      <ol class="timeline">
+        {
+          experience.map((e) => (
+            <li class="job" data-reveal>
+              <div class="when">
+                <p class="label">{e.period}</p>
+                <p class="where">{e.place}</p>
+              </div>
+              <div class="what">
+                <h3>{e.role}</h3>
+                <p class="org">{e.org}</p>
+                <ul>
+                  {e.points.map((pt) => (
+                    <li>{pt}</li>
+                  ))}
+                </ul>
+                <p class="transfer">
+                  <span class="label">Carries into design →</span> {e.transfer}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="edu" data-reveal>
+        <p class="label">Education</p>
+        <ul>
+          {
+            education.map((ed) => (
+              <li>
+                <span class="edu-title">{ed.title}</span>
+                <span class="edu-org">{ed.org}</span>
+                <span class="label">{ed.period}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── WRITING (appears once articles are added) ───────── -->
+  {
+    writing.length > 0 && (
+      <section id="writing" class="section writing" aria-labelledby="writing-title">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="label">04 — Writing</p>
+            <h2 id="writing-title">Notes on design, health and learning in public.</h2>
+          </div>
+          <div class="posts">
+            {writing.map((post) => (
+              <WritingCard post={post} />
+            ))}
+          </div>
+          {site.medium && (
+            <a class="btn" href={site.medium} target="_blank" rel="me noopener">
+              All articles on Medium<span class="sr-only"> (opens in a new tab)</span> <Icon name="arrow-up-right" />
+            </a>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <Contact />
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    padding-block: clamp(2.5rem, 2rem + 4vw, 6rem) var(--s-8);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-3);
+    margin-bottom: clamp(2rem, 1rem + 4vw, 4.5rem);
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-2);
+  }
+  .pulse {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: #1f9d55;
+    box-shadow: 0 0 0 0 rgb(31 157 85 / 0.5);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse {
+      animation: pulse 2.4s infinite;
+    }
+  }
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 8px rgb(31 157 85 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(31 157 85 / 0);
+    }
+  }
+
+  .hero-title {
+    position: relative;
+    font-size: clamp(2.9rem, 1rem + 8.4vw, 9.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    font-weight: 380;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    margin: 0;
+  }
+  .hero-title .line {
+    display: block;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--signal);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1;
+  }
+
+  /* The "scan": a thin line sweeps down once and the text resolves into focus */
+  .scan {
+    position: absolute;
+    left: -2%;
+    right: -2%;
+    top: 0;
+    height: 2px;
+    background: var(--signal);
+    box-shadow: 0 0 18px 2px rgb(31 59 214 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-title .line {
+      animation: resolve 0.9s var(--ease) both;
+    }
+    .hero-title .line:nth-child(1) {
+      animation-delay: 0.15s;
+    }
+    .hero-title .line:nth-child(2) {
+      animation-delay: 0.45s;
+    }
+    .hero-title .line:nth-child(3) {
+      animation-delay: 0.75s;
+    }
+    .scan {
+      animation: scan 1.5s var(--ease) 0.1s both;
+    }
+  }
+  @keyframes resolve {
+    from {
+      opacity: 0.12;
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+  @keyframes scan {
+    0% {
+      top: 0;
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+
+  .hero-bottom {
+    display: grid;
+    gap: var(--s-6);
+    margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+    align-items: end;
+  }
+  @media (min-width: 56rem) {
+    .hero-bottom {
+      grid-template-columns: minmax(0, 36rem) auto;
+      justify-content: space-between;
+    }
+  }
+  .lead {
+    font-size: var(--t-lg);
+    line-height: 1.5;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .lead strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    margin: var(--s-8) 0 0;
+    border-top: 1px solid var(--ink);
+  }
+  .readout div {
+    padding: var(--s-4) var(--s-4) var(--s-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .readout dd {
+    margin: var(--s-2) 0 0;
+    font-size: var(--t-sm);
+    color: var(--ink-2);
+    max-width: 26ch;
+  }
+
+  /* WORK */
+  .projects {
+    display: grid;
+    gap: var(--s-9);
+  }
+  .more-note {
+    margin-top: var(--s-8);
+    text-align: center;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--paper-2);
+  }
+  .about-grid {
+    display: grid;
+    gap: var(--s-7);
+  }
+  @media (min-width: 60rem) {
+    .about-grid {
+      grid-template-columns: 1.5fr 1fr;
+      gap: var(--s-9);
+    }
+  }
+  .story {
+    max-width: var(--read);
+    color: var(--ink-2);
+  }
+  .story .big {
+    font-family: var(--serif);
+    font-size: var(--t-xl);
+    line-height: 1.3;
+    color: var(--ink);
+    font-variation-settings: 'opsz' 48;
+    margin-bottom: var(--s-5);
+  }
+  .facts {
+    display: grid;
+    gap: var(--s-6);
+    align-content: start;
+  }
+  .facts .label {
+    margin-bottom: var(--s-3);
+  }
+  .plain {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--ink-2);
+    font-size: var(--t-sm);
+  }
+  .strengths {
+    list-style: none;
+    margin: var(--s-9) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .strengths li {
+    border-top: 1px solid var(--ink);
+    padding-top: var(--s-4);
+  }
+  .strengths h3 {
+    font-size: var(--t-xl);
+    margin: var(--s-3) 0;
+  }
+  .strengths p {
+    color: var(--ink-2);
+    font-size: var(--t-sm);
+  }
+
+  /* EXPERIENCE */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .job {
+    display: grid;
+    gap: var(--s-3) var(--s-7);
+    padding-block: var(--s-6);
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 52rem) {
+    .job {
+      grid-template-columns: 14rem 1fr;
+    }
+  }
+  .where {
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+    margin-top: var(--s-2);
+  }
+  .what {
+    max-width: var(--read);
+  }
+  .what h3 {
+    font-size: var(--t-xl);
+  }
+  .org {
+    color: var(--ink-2);
+    margin: var(--s-1) 0 var(--s-4);
+  }
+  .what ul {
+    padding-left: 1.1rem;
+    margin: 0 0 var(--s-4);
+    color: var(--ink-2);
+  }
+  .what li + li {
+    margin-top: var(--s-2);
+  }
+  .transfer {
+    font-size: var(--t-sm);
+    background: var(--signal-soft);
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius);
+    margin: 0;
+  }
+  .transfer .label {
+    color: var(--signal);
+  }
+  .edu {
+    margin-top: var(--s-7);
+    border-top: 1px solid var(--ink);
+    padding-top: var(--s-5);
+  }
+  .edu ul {
+    list-style: none;
+    margin: var(--s-4) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-5);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .edu li {
+    display: grid;
+    gap: var(--s-1);
+  }
+  .edu-title {
+    font-family: var(--serif);
+    font-size: var(--t-lg);
+    line-height: 1.25;
+  }
+  .edu-org {
+    color: var(--ink-2);
+    font-size: var(--t-sm);
+  }
+
+  /* WRITING */
+  .posts {
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    margin-bottom: var(--s-6);
+  }
+</style>

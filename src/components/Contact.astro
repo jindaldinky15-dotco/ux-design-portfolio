@@ -1,0 +1,134 @@
+---
+import Icon from './Icon.astro';
+import { site, url } from '../config/site';
+
+const socials = [
+  { label: 'LinkedIn', href: site.linkedin },
+  { label: 'Medium', href: site.medium },
+  { label: 'Behance', href: site.behance },
+  { label: 'Dribbble', href: site.dribbble },
+].filter((s) => s.href);
+---
+
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="label">Contact · {site.availability}</p>
+    <h2 id="contact-title">
+      Have a complicated product <em>that needs to read simply?</em> Let's talk.
+    </h2>
+
+    <div class="email-row">
+      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+      <button class="copy" type="button" data-copy={site.email}>
+        <Icon name="copy" />
+        <span data-copy-label>Copy email</span>
+      </button>
+      <span class="sr-only" aria-live="polite" data-copy-status></span>
+    </div>
+
+    <ul class="links">
+      {
+        socials.map((s) => (
+          <li>
+            <a class="btn" href={s.href} target="_blank" rel="me noopener">
+              {s.label}
+              <span class="sr-only"> (opens in a new tab)</span>
+              <Icon name="arrow-up-right" />
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a class="btn" href={url('resume/')}>View résumé <Icon name="arrow-right" /></a>
+      </li>
+      <li>
+        <a class="btn" href={url(site.resume)} download>
+          Download résumé (PDF) <Icon name="download" />
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const label = btn.querySelector('[data-copy-label]');
+      const status = btn.parentElement?.querySelector('[data-copy-status]');
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        if (label) label.textContent = 'Copied';
+        if (status) status.textContent = 'Email address copied to clipboard';
+        setTimeout(() => {
+          if (label) label.textContent = 'Copy email';
+          if (status) status.textContent = '';
+        }, 2200);
+      } catch {
+        window.location.href = `mailto:${btn.dataset.copy}`;
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact {
+    padding-block: var(--s-9);
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: var(--t-3xl);
+    max-width: 16ch;
+    margin: var(--s-4) 0 var(--s-7);
+    letter-spacing: -0.025em;
+  }
+  h2 em {
+    font-style: italic;
+    color: var(--signal);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+  .email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4);
+    padding-bottom: var(--s-5);
+    margin-bottom: var(--s-6);
+    border-bottom: 1px solid var(--ink);
+  }
+  .email {
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 0.8rem + 2.6vw, 2.6rem);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    letter-spacing: -0.01em;
+  }
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    font: 500 var(--t-sm) / 1 var(--sans);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .copy:hover {
+    border-color: var(--ink);
+  }
+  .copy :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+</style>

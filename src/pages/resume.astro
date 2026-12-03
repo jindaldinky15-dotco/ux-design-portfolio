@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, url } from '../config/site';
+import { experience, education, skills, tools } from '../data/profile';
+
+const pdf = url(site.resume);
+---
+
+<Base title="Résumé" description={`Résumé of ${site.name}, ${site.role}. View online or download as PDF.`}>
+  <div class="wrap page">
+    <header class="top">
+      <p class="label">Résumé</p>
+      <h1>{site.name}</h1>
+      <p class="sub">{site.role} · {site.location}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href={pdf} download>Download PDF <Icon name="download" /></a>
+        <a class="btn" href={pdf} target="_blank" rel="noopener">
+          Open PDF in new tab<span class="sr-only"> (opens in a new tab)</span>
+          <Icon name="arrow-up-right" />
+        </a>
+        <a class="btn" href={`mailto:${site.email}`}>Email me</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section aria-labelledby="r-exp">
+        <h2 id="r-exp" class="label">Experience</h2>
+        {
+          experience.map((e) => (
+            <div class="item">
+              <div class="row">
+                <h3>{e.role}</h3>
+                <span class="label">{e.period}</span>
+              </div>
+              <p class="org">
+                {e.org} — {e.place}
+              </p>
+              <ul>
+                {e.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+
+        <h2 class="label spaced">Project</h2>
+        <div class="item">
+          <div class="row">
+            <h3><a href={url('work/tracto/')}>Tracto — health-tracking app</a></h3>
+            <span class="label">UX/UI designer</span>
+          </div>
+          <ul>
+            <li>Designed a mobile healthcare app concept for monitoring health metrics, fitness activity, heart rate and nutrition.</li>
+            <li>Applied user-centred design principles to organise information and simplify navigation across the app.</li>
+            <li>Explored ways to present health data clearly, making key information easier to find and interpret.</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside>
+        <section aria-labelledby="r-edu">
+          <h2 id="r-edu" class="label">Education</h2>
+          {
+            education.map((ed) => (
+              <div class="item small">
+                <h3>{ed.title}</h3>
+                <p class="org">{ed.org}</p>
+                <p class="label">{ed.period}</p>
+              </div>
+            ))
+          }
+        </section>
+        <section aria-labelledby="r-skills">
+          <h2 id="r-skills" class="label spaced">Skills</h2>
+          <ul class="chips">{skills.map((s) => <li>{s}</li>)}</ul>
+          <h2 class="label spaced">Tools</h2>
+          <ul class="chips">{tools.map((s) => <li>{s}</li>)}</ul>
+        </section>
+        <section aria-labelledby="r-awards">
+          <h2 id="r-awards" class="label spaced">Achievements</h2>
+          <ul class="ach">
+            <li>Active participant in the OHDSI community, contributing to global health data science initiatives.</li>
+            <li>Supported research activities involving data management and medical research projects for two years.</li>
+            <li>Contributed to improving departmental knowledge transfer, clinical learning and workflow practices.</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--s-8) var(--s-9);
+  }
+  .top {
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: var(--s-6);
+    margin-bottom: var(--s-7);
+  }
+  h1 {
+    font-size: var(--t-3xl);
+    margin: var(--s-3) 0 var(--s-2);
+    letter-spacing: -0.03em;
+  }
+  .sub {
+    color: var(--ink-2);
+    font-size: var(--t-lg);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+  }
+  .grid {
+    display: grid;
+    gap: var(--s-8);
+  }
+  @media (min-width: 60rem) {
+    .grid {
+      grid-template-columns: 1.6fr 1fr;
+    }
+  }
+  h2.label {
+    font-family: var(--mono);
+    margin-bottom: var(--s-4);
+    color: var(--signal);
+  }
+  .spaced {
+    margin-top: var(--s-7);
+  }
+  .item {
+    padding-bottom: var(--s-5);
+    margin-bottom: var(--s-5);
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+    align-items: baseline;
+  }
+  h3 {
+    font-size: var(--t-lg);
+    line-height: 1.25;
+  }
+  .small h3 {
+    font-size: 1.05rem;
+  }
+  .org {
+    color: var(--ink-2);
+    font-size: var(--t-sm);
+    margin: var(--s-1) 0 var(--s-2);
+  }
+  ul:not(.chips) {
+    padding-left: 1.1rem;
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--t-sm);
+  }
+  li + li {
+    margin-top: var(--s-2);
+  }
+  .chips {
+    margin-bottom: var(--s-3);
+  }
+</style>

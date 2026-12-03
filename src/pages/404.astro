@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../config/site';
+---
+
+<Base title="Page not found" description="This page doesn't exist.">
+  <section class="wrap nf">
+    <p class="label">Error 404 · No image acquired</p>
+    <h1>Nothing to read on <em>this film.</em></h1>
+    <p>The page you're looking for has moved or never existed. The work is still where it should be.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href={`${url('')}#work`}>See selected work <Icon name="arrow-right" /></a>
+      <a class="btn" href={url('')}>Go to the homepage</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: var(--s-9);
+  }
+  h1 {
+    font-size: var(--t-3xl);
+    margin: var(--s-4) 0;
+    max-width: 14ch;
+    letter-spacing: -0.03em;
+  }
+  em {
+    color: var(--signal);
+  }
+  p {
+    color: var(--ink-2);
+    max-width: 36rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-4);
+  }
+</style>

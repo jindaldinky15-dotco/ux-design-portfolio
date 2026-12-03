@@ -1,0 +1,157 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { url } from '../config/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+}
+const { project, index } = Astro.props;
+const d = project.data;
+const href = url(`work/${project.id}/`);
+const num = String(index + 1).padStart(2, '0');
+---
+
+<article class="project" data-reveal data-flip={index % 2 === 1 ? '' : undefined}>
+  <a class="frame" href={href} tabindex="-1" aria-hidden="true">
+    <span class="corner tl">{num}</span>
+    <span class="corner tr">R</span>
+    <Image
+      src={d.cover}
+      alt=""
+      widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 64rem) 58vw, 100vw"
+      loading={index === 0 ? 'eager' : 'lazy'}
+    />
+    <span class="caption">Fig. {num} — {d.title}</span>
+  </a>
+
+  <div class="info">
+    <p class="label">
+      <span class="label--signal">{num}</span> · {d.type}{d.context ? ` · ${d.context}` : ''}
+    </p>
+    <h3><a href={href}>{d.title}</a></h3>
+    <p class="headline">{d.headline}</p>
+
+    <dl>
+      <div>
+        <dt class="label">Problem</dt>
+        <dd>{d.tldr.problem}</dd>
+      </div>
+      <div>
+        <dt class="label">Outcome</dt>
+        <dd>{d.tldr.outcome}</dd>
+      </div>
+      <div>
+        <dt class="label">My role</dt>
+        <dd>{d.role}</dd>
+      </div>
+    </dl>
+
+    <ul class="chips" aria-label="Categories">{d.tags.map((t) => <li>{t}</li>)}</ul>
+
+    <a class="btn btn--primary" href={href}>
+      Read the case study<span class="sr-only">: {d.title}</span>
+      <Icon name="arrow-right" />
+    </a>
+  </div>
+</article>
+
+<style>
+  .project {
+    display: grid;
+    gap: var(--s-6);
+    align-items: center;
+  }
+  @media (min-width: 64rem) {
+    .project {
+      grid-template-columns: 1.45fr 1fr;
+      gap: var(--s-8);
+    }
+    .project[data-flip] .frame {
+      order: 2;
+    }
+  }
+
+  .frame {
+    position: relative;
+    display: block;
+    background: var(--film);
+    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem) clamp(2.25rem, 4vw, 3rem);
+    overflow: hidden;
+    color: #9aa3ad;
+    text-decoration: none;
+  }
+  .frame :global(img) {
+    width: 100%;
+    border-radius: 3px;
+    transition: transform 0.9s var(--ease);
+  }
+  .frame:hover :global(img) {
+    transform: scale(1.025);
+  }
+  .corner,
+  .caption {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+  .tl {
+    top: 0.75rem;
+    left: 0.9rem;
+  }
+  .tr {
+    top: 0.75rem;
+    right: 0.9rem;
+  }
+  .caption {
+    bottom: 0.9rem;
+    left: 0.9rem;
+  }
+
+  .info h3 {
+    font-size: var(--t-2xl);
+    margin: var(--s-3) 0 var(--s-3);
+  }
+  .info h3 a {
+    text-decoration: none;
+  }
+  .headline {
+    font-family: var(--serif);
+    font-size: var(--t-lg);
+    line-height: 1.35;
+    color: var(--ink-2);
+    font-style: italic;
+    font-variation-settings: 'opsz' 24;
+    max-width: 34ch;
+  }
+  dl {
+    margin: var(--s-5) 0;
+    display: grid;
+    gap: var(--s-4);
+    border-top: 1px solid var(--line);
+    padding-top: var(--s-4);
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: var(--s-3);
+  }
+  dt {
+    padding-top: 0.2rem;
+  }
+  dd {
+    margin: 0;
+    font-size: var(--t-sm);
+    color: var(--ink-2);
+  }
+  .chips {
+    margin-bottom: var(--s-5);
+  }
+</style>

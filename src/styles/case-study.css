@@ -1,0 +1,445 @@
+/* ─────────── Case study page ─────────── */
+.cs-head {
+  padding-top: var(--s-7);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink-2);
+  padding-block: 0.5rem;
+  margin-bottom: var(--s-5);
+}
+.back svg {
+  width: 1rem;
+  height: 1rem;
+}
+.cs-head h1 {
+  font-size: clamp(2.3rem, 1.2rem + 4.6vw, 5.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  max-width: 18ch;
+  margin: var(--s-5) 0 var(--s-5);
+  font-weight: 380;
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+}
+.cs-name {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+  margin-bottom: var(--s-4);
+  font-weight: 500;
+}
+.cs-summary {
+  font-size: var(--t-lg);
+  color: var(--ink-2);
+  max-width: 44rem;
+  line-height: 1.5;
+}
+.cs-status {
+  max-width: 44rem;
+  font-size: var(--t-sm);
+  border-left: 3px solid var(--signal);
+  padding: var(--s-2) var(--s-4);
+  background: var(--signal-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.cs-status .label {
+  color: var(--signal);
+  margin-right: 0.4rem;
+}
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  margin: var(--s-7) 0 0;
+  border-top: 1px solid var(--ink);
+}
+.cs-meta div {
+  padding: var(--s-4) var(--s-4) var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+.cs-meta dd {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-sm);
+}
+
+.cs-cover {
+  margin-top: var(--s-7);
+}
+.cs-cover-frame {
+  background: var(--film);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 4vw, 3.5rem);
+}
+.cs-cover-frame img {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.cs-tldr {
+  display: grid;
+  gap: var(--s-5);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  padding-block: var(--s-8);
+}
+.cs-tldr div {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--s-4);
+}
+.cs-tldr p:last-child {
+  font-family: var(--serif);
+  font-size: var(--t-lg);
+  line-height: 1.4;
+  font-variation-settings: 'opsz' 36;
+  margin-top: var(--s-3);
+}
+
+.cs-layout {
+  display: grid;
+  gap: var(--s-7);
+  padding-bottom: var(--s-9);
+}
+@media (min-width: 64rem) {
+  .cs-layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: var(--s-8);
+  }
+}
+.cs-toc {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .cs-toc {
+    display: block;
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+.cs-toc ol {
+  list-style: none;
+  margin: var(--s-3) 0 0;
+  padding: 0;
+  border-left: 1px solid var(--line);
+}
+.cs-toc a {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.4rem 0 0.4rem 0.9rem;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: var(--t-sm);
+  text-decoration: none;
+  color: var(--ink-3);
+  transition: color 0.2s, border-color 0.2s;
+}
+.cs-toc a .n {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding-top: 0.2rem;
+}
+.cs-toc a:hover,
+.cs-toc a[aria-current] {
+  color: var(--ink);
+  border-left-color: var(--signal);
+}
+
+.cs-next {
+  padding-bottom: var(--s-9);
+}
+.cs-next a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s-2) var(--s-4);
+  align-items: center;
+  border-top: 2px solid var(--ink);
+  padding-top: var(--s-5);
+  text-decoration: none;
+}
+.cs-next .label {
+  grid-column: 1 / -1;
+}
+.next-title {
+  font-family: var(--serif);
+  font-size: var(--t-2xl);
+  line-height: 1.1;
+}
+.cs-next svg {
+  width: 2rem;
+  height: 2rem;
+  transition: transform 0.3s var(--ease);
+}
+.cs-next a:hover svg {
+  transform: translateX(6px);
+}
+
+/* ─────────── Prose: what Markdown turns into ─────────── */
+.prose {
+  max-width: 48rem;
+  font-size: 1.0625rem;
+  color: var(--ink-2);
+}
+.prose > * + * {
+  margin-top: var(--s-4);
+}
+.prose h2 {
+  color: var(--ink);
+  font-size: var(--t-2xl);
+  margin-top: var(--s-9);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  counter-increment: section;
+}
+.prose h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  color: var(--signal);
+  margin-bottom: var(--s-4);
+}
+.prose {
+  counter-reset: section;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+.prose h3 {
+  color: var(--ink);
+  font-size: var(--t-xl);
+  margin-top: var(--s-7);
+}
+.prose h2 + p,
+.prose h3 + p {
+  margin-top: var(--s-5);
+}
+.prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2rem;
+}
+.prose li + li {
+  margin-top: var(--s-2);
+}
+.prose li::marker {
+  color: var(--signal);
+}
+.prose blockquote {
+  margin: var(--s-6) 0;
+  padding: 0 0 0 var(--s-5);
+  border-left: 2px solid var(--signal);
+  font-family: var(--serif);
+  font-size: var(--t-xl);
+  line-height: 1.3;
+  color: var(--ink);
+  font-style: italic;
+  font-variation-settings: 'opsz' 48;
+}
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin-block: var(--s-7);
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  background: var(--paper-2);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* Images: one per line = full width; several on one line = gallery */
+.prose .cs-figure,
+.prose .cs-gallery {
+  margin: var(--s-7) 0;
+}
+.prose .cs-figure {
+  margin-inline: 0;
+}
+.prose .cs-figure img {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--film);
+}
+.prose figcaption {
+  font-size: var(--t-sm);
+  color: var(--ink-3);
+  margin-top: var(--s-3);
+  padding-left: var(--s-3);
+  border-left: 1px solid var(--line);
+}
+.prose .cs-gallery {
+  display: grid;
+  gap: var(--s-4);
+  align-items: start;
+}
+@media (min-width: 40rem) {
+  .prose .cs-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .prose .cs-gallery[data-count='3'] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.prose .cs-gallery .cs-figure {
+  margin: 0;
+}
+/* Keep tall phone screens from taking over the page */
+.prose .cs-gallery {
+  max-width: 36rem;
+}
+.prose .cs-gallery[data-count='3'] {
+  max-width: 48rem;
+}
+
+/* ─────────── Copy-paste blocks (see templates/case-study-template.md) ─────────── */
+
+/* Big numbers */
+.prose .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--s-4);
+  margin: var(--s-6) 0;
+}
+.prose .stats div {
+  border-top: 1px solid var(--ink);
+  padding-top: var(--s-3);
+}
+.prose .stats strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--t-2xl);
+  line-height: 1;
+  color: var(--signal);
+  margin-bottom: var(--s-2);
+}
+.prose .stats span {
+  font-size: var(--t-sm);
+}
+
+/* Numbered insight / finding cards */
+.prose .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--s-4);
+  margin: var(--s-6) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: card;
+}
+.prose .cards > li {
+  margin: 0;
+  background: var(--paper-2);
+  border-radius: var(--radius);
+  padding: var(--s-5);
+  counter-increment: card;
+  font-size: var(--t-sm);
+}
+.prose .cards > li::before {
+  content: counter(card, decimal-leading-zero);
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--signal);
+  margin-bottom: var(--s-3);
+}
+.prose .cards h4 {
+  font-size: var(--t-lg);
+  color: var(--ink);
+  margin-bottom: var(--s-2);
+}
+.prose .cards p {
+  margin: 0;
+}
+
+/* Decision → why */
+.prose .decision {
+  display: grid;
+  gap: var(--s-2) var(--s-5);
+  border-top: 1px solid var(--ink);
+  padding-top: var(--s-4);
+  margin: var(--s-5) 0;
+}
+@media (min-width: 44rem) {
+  .prose .decision {
+    grid-template-columns: 1fr 1.3fr;
+  }
+}
+.prose .decision h4 {
+  font-size: var(--t-lg);
+  color: var(--ink);
+}
+.prose .decision p {
+  margin: 0;
+}
+.prose .decision .label {
+  display: block;
+  margin-bottom: var(--s-2);
+}
+
+/* Evidence labels: what is research vs assumption vs plan */
+.prose .note {
+  border-radius: var(--radius);
+  padding: var(--s-4) var(--s-5);
+  margin: var(--s-6) 0;
+  background: var(--paper-2);
+  border-left: 3px solid var(--ink-3);
+}
+.prose .note[data-kind='research'] {
+  border-left-color: #1f9d55;
+}
+.prose .note[data-kind='assumption'] {
+  border-left-color: #b7791f;
+}
+.prose .note[data-kind='planned'] {
+  border-left-color: var(--signal);
+}
+.prose .note > .label {
+  display: block;
+  margin-bottom: var(--s-2);
+}
+.prose .note p:last-child {
+  margin-bottom: 0;
+}
+
+/* Colour swatches */
+.prose .swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--s-3);
+  margin: var(--s-5) 0;
+}
+.prose .swatches div {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: var(--t-sm);
+  background: var(--paper);
+}
+.prose .swatches i {
+  display: block;
+  height: 4.5rem;
+}
+.prose .swatches span {
+  display: block;
+  padding: var(--s-2) var(--s-3);
+}
+.prose .swatches code {
+  background: none;
+  padding: 0;
+  font-size: var(--t-xs);
+}

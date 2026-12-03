@@ -1,0 +1,130 @@
+---
+import { site, url } from '../config/site';
+import { getCollection } from 'astro:content';
+
+const writing = await getCollection('writing', ({ data }) => !data.draft);
+const home = url('');
+const path = Astro.url.pathname;
+
+const links = [
+  { href: `${home}#work`, label: 'Work' },
+  { href: `${home}#about`, label: 'About' },
+  ...(writing.length ? [{ href: `${home}#writing`, label: 'Writing' }] : []),
+  { href: url('resume/'), label: 'Résumé', current: path.startsWith(url('resume')) },
+  { href: `${home}#contact`, label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="mark" href={home} aria-label={`${site.name}, home`}>
+      <span class="mark-dot" aria-hidden="true"></span>
+      <span class="mark-name">{site.name}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={l.current ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-height: 4rem;
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .mark-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 0 3px var(--signal-soft);
+  }
+  ul {
+    display: flex;
+    gap: clamp(0.15rem, 1.4vw, 1.75rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: inline-block;
+    padding: 0.6rem 0.35rem;
+    font-size: var(--t-sm);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-2);
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0.35rem;
+    right: 0.35rem;
+    bottom: 0.4rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease);
+  }
+  nav a:hover::after,
+  nav a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+  @media (max-width: 34rem) {
+    .mark-name {
+      font-size: 1rem;
+    }
+    nav a {
+      font-size: 0.8rem;
+      padding-inline: 0.25rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    .mark-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  }
+</style>
