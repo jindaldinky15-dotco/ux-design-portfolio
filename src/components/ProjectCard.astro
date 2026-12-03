@@ -44,9 +44,9 @@ const num = String(index + 1).padStart(2, '0');
 <style>
   .card {
     display: block;
-    background: var(--film);
-    color: #e9e6de;
-    border-radius: 22px;
+    background: var(--paper-2);
+    color: var(--ink);
+    border-radius: 26px;
     padding: clamp(0.5rem, 1.2vw, 0.9rem);
     text-decoration: none;
     transition:
@@ -55,9 +55,9 @@ const num = String(index + 1).padStart(2, '0');
     transform-origin: 50% 100%;
   }
   .card:hover {
-    color: #e9e6de;
+    color: var(--ink);
     transform: perspective(1400px) rotateX(2deg) translateY(-6px);
-    box-shadow: 0 40px 70px -40px rgb(14 17 20 / 0.7);
+    box-shadow: 0 40px 70px -40px rgb(63 120 173 / 0.55);
   }
   .shot {
     border-radius: 14px;
@@ -80,17 +80,18 @@ const num = String(index + 1).padStart(2, '0');
   .num {
     font-family: var(--mono);
     font-size: var(--t-xs);
-    color: var(--lime);
+    color: var(--signal);
     padding-top: 0.6rem;
   }
   h3 {
     font-size: var(--t-2xl);
-    color: #f6f3ec;
+    font-family: var(--sans);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--ink);
   }
   .headline {
-    font-family: var(--serif);
-    font-style: italic;
-    color: #b9b6ad;
+    color: var(--ink-2);
     font-size: var(--t-lg);
     margin: var(--s-2) 0 var(--s-4);
   }
@@ -106,13 +107,14 @@ const num = String(index + 1).padStart(2, '0');
     font-size: var(--t-xs);
     padding: 0.25rem 0.65rem;
     border-radius: 999px;
-    border: 1px solid rgb(255 255 255 / 0.2);
-    color: #cfccc3;
+    border: 1px solid var(--paper-3);
+    background: #fff;
+    color: var(--ink-2);
   }
   .tags li:first-child {
-    background: var(--lime);
-    border-color: var(--lime);
-    color: var(--lime-ink);
+    background: var(--signal);
+    border-color: var(--signal);
+    color: #fff;
     font-weight: 600;
   }
   .go {
@@ -121,8 +123,8 @@ const num = String(index + 1).padStart(2, '0');
     width: 3.25rem;
     height: 3.25rem;
     border-radius: 50%;
-    background: var(--lime);
-    color: var(--lime-ink);
+    background: var(--signal);
+    color: #fff;
     transition: transform 0.4s var(--ease);
   }
   .go :global(svg) {

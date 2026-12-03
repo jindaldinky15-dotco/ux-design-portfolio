@@ -270,6 +270,7 @@ content:
           - { name: line3, label: Line 3, type: string }
           - { name: highlight, label: "Highlighted words (blue italic, end of line 3)", type: string }
           - { name: intro, label: Intro paragraph (use **bold** for emphasis), type: text }
+          - { name: watermark, label: Large faint word behind the headline (leave empty to hide), type: string }
           - name: stickers
             label: Stickers around your photo (up to 4)
             type: object
@@ -277,7 +278,7 @@ content:
             fields:
               - { name: text, label: Sticker text, type: string }
               - name: color
-                label: Colour
+                label: "Colour (lime = white, blue = steel blue, paper = blush pink)"
                 type: select
                 default: lime
                 options:
