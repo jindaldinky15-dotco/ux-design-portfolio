@@ -14,7 +14,7 @@ const socials = [
   <div class="wrap">
     <p class="label">Contact · {site.availability}</p>
     <h2 id="contact-title">
-      {site.contactHeadline} <em>{site.contactHighlight}</em> {site.contactEnd}
+      {site.contactHeadline}{' '}<em>{site.contactHighlight}</em>{' '}{site.contactEnd}
     </h2>
 
     <div class="email-row">
@@ -27,6 +27,9 @@ const socials = [
     </div>
 
     <ul class="links">
+      <li>
+        <a class="btn" href={`mailto:${site.email}`}>Email me <Icon name="arrow-up-right" /></a>
+      </li>
       {
         socials.map((s) => (
           <li>
@@ -126,9 +129,38 @@ const socials = [
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-3);
+    gap: var(--s-4);
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: var(--s-2) 0;
+  }
+  /* Links as stickers */
+  .links .btn {
+    border: 3px solid #fff;
+    box-shadow: 0 10px 22px -12px rgb(14 17 20 / 0.55);
+    font-weight: 650;
+    background: var(--paper);
+    transition: transform 0.3s var(--ease), background-color 0.25s, color 0.25s;
+  }
+  .links li:nth-child(1) .btn {
+    background: var(--signal);
+    color: #fff;
+    transform: rotate(-3deg);
+  }
+  .links li:nth-child(2) .btn {
+    background: var(--lime);
+    color: var(--lime-ink);
+    transform: rotate(2.5deg);
+  }
+  .links li:nth-child(3n) .btn {
+    transform: rotate(-1.5deg);
+  }
+  .links li:nth-child(3n + 1):not(:first-child) .btn {
+    transform: rotate(2deg);
+  }
+  .links .btn:hover {
+    transform: rotate(0) scale(1.05);
+    background: var(--ink);
+    color: var(--paper);
   }
 </style>

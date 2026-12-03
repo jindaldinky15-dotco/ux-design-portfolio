@@ -138,7 +138,8 @@ content:
             type: select
             default: full
             options:
-              values: [full, side-by-side, three-across]
+              values: [full, side-by-side, three-across, showcase]
+            description: "showcase = final screens on a dark panel (best with 2–3 phone screens)"
           - name: stats
             label: Big numbers
             type: object
@@ -173,7 +174,14 @@ content:
             list: true
             fields:
               - { name: decision, label: Decision, type: string, required: true }
-              - { name: why, label: Why, type: text }
+              - { name: why, label: Why (one or two lines), type: text }
+              - name: image
+                label: Screen that shows it (optional)
+                type: image
+                options:
+                  media: images
+                  path: src/assets/projects
+              - { name: alt, label: Describe the screen (for screen readers), type: string }
           - name: textAfter
             label: More text (shown after the images, numbers and cards)
             type: rich-text
@@ -262,6 +270,18 @@ content:
           - { name: line3, label: Line 3, type: string }
           - { name: highlight, label: "Highlighted words (blue italic, end of line 3)", type: string }
           - { name: intro, label: Intro paragraph (use **bold** for emphasis), type: text }
+          - name: stickers
+            label: Stickers around your photo (up to 4)
+            type: object
+            list: true
+            fields:
+              - { name: text, label: Sticker text, type: string }
+              - name: color
+                label: Colour
+                type: select
+                default: lime
+                options:
+                  values: [lime, blue, paper]
       - name: readout
         label: Facts row under the headline
         type: object
@@ -275,7 +295,12 @@ content:
         fields:
           - { name: title, label: Heading, type: string }
           - { name: lead, label: Large opening sentence, type: text }
-          - { name: body, label: Main text, type: rich-text }
+          - { name: thenTitle, label: Dark card heading (Then), type: string }
+          - { name: then, label: Dark card lines (Then), type: string, list: true }
+          - { name: nowTitle, label: Lime card heading (Now), type: string }
+          - { name: now, label: Lime card lines (Now), type: string, list: true }
+      - { name: workTitle, label: Work section heading, type: string }
+      - { name: workNote, label: Dashed card after your projects (leave empty to hide), type: string }
       - { name: contactHeadline, label: Contact headline — start, type: string }
       - { name: contactHighlight, label: Contact headline — highlighted part, type: string }
       - { name: contactEnd, label: Contact headline — end, type: string }

@@ -11,28 +11,30 @@ import { md, mdInline, slugify } from '../config/site';
 type Section = CollectionEntry<'projects'>['data']['sections'][number];
 interface Props {
   s: Section;
+  n: number;
 }
-const { s } = Astro.props;
+const { s, n } = Astro.props;
 const images = s.images ?? [];
 const layout = s.imageLayout ?? (images.length > 1 ? 'side-by-side' : 'full');
+const galleryClass = { full: 'cs-stack', 'side-by-side': 'cs-gallery', 'three-across': 'cs-gallery', showcase: 'cs-showcase' }[layout];
 const noteLabels = { research: 'From research', assumption: 'Assumption to test', planned: 'Planned — not yet run' };
 ---
 
-<section class="cs-section" aria-labelledby={slugify(s.heading)}>
-  <h2 id={slugify(s.heading)}>{s.heading}</h2>
+<section class="cs-section" aria-labelledby={slugify(s.heading)} data-reveal>
+  <h2 id={slugify(s.heading)}><span class="cs-num" aria-hidden="true">{String(n).padStart(2, '0')}</span>{s.heading}</h2>
 
-  {s.text && <Fragment set:html={md(s.text)} />}
+  {s.text && <div class="cs-text" set:html={md(s.text)} />}
 
   {
     images.length > 0 && (
-      <div class={layout === 'full' ? 'cs-stack' : 'cs-gallery'} data-count={layout === 'three-across' ? 3 : 2}>
+      <div class={galleryClass} data-count={layout === 'three-across' ? 3 : 2}>
         {images.map((im) => (
           <figure class="cs-figure">
             <Image
               src={im.image}
               alt={im.alt ?? ''}
               widths={layout === 'full' ? [640, 1024, 1600] : [360, 560, 800]}
-              sizes={layout === 'full' ? '(min-width: 64rem) 48rem, 100vw' : '(min-width: 40rem) 18rem, 100vw'}
+              sizes={layout === 'full' ? '(min-width: 64rem) 60rem, 100vw' : '(min-width: 40rem) 20rem, 100vw'}
             />
             {im.caption && <figcaption set:html={mdInline(im.caption)} />}
           </figure>
@@ -58,11 +60,10 @@ const noteLabels = { research: 'From research', assumption: 'Assumption to test'
     s.colors && s.colors.length > 0 && (
       <div class="swatches">
         {s.colors.map((c) => (
-          <div>
-            <i style={`background:${c.hex}`} />
+          <div style={`--sw:${c.hex}`}>
+            <i />
             <span>
               {c.name}
-              <br />
               <code>{c.hex}</code>
             </span>
           </div>
@@ -82,7 +83,7 @@ const noteLabels = { research: 'From research', assumption: 'Assumption to test'
 
   {
     s.cards && s.cards.length > 0 && (
-      <ol class="cards">
+      <ol class="cards" data-count={s.cards.length}>
         {s.cards.map((c) => (
           <li>
             <h3>{c.title}</h3>
@@ -94,21 +95,23 @@ const noteLabels = { research: 'From research', assumption: 'Assumption to test'
   }
 
   {
-    s.decisions?.map((d) => (
-      <div class="decision">
-        <div>
-          <span class="label">Decision</span>
+    s.decisions?.map((d, i) => (
+      <div class:list={['decision', { 'has-image': d.image }]} data-flip={i % 2 === 1 ? '' : undefined}>
+        {d.image && (
+          <figure class="decision-shot">
+            <Image src={d.image} alt={d.alt ?? ''} widths={[320, 480, 640]} sizes="(min-width: 44rem) 16rem, 70vw" />
+          </figure>
+        )}
+        <div class="decision-copy">
+          <span class="label label--signal">Decision {String(i + 1).padStart(2, '0')}</span>
           <h3>{d.decision}</h3>
-        </div>
-        <div>
-          <span class="label">Why</span>
           {d.why && <p set:html={mdInline(d.why)} />}
         </div>
       </div>
     ))
   }
 
-  {s.textAfter && <Fragment set:html={md(s.textAfter)} />}
+  {s.textAfter && <div class="cs-text" set:html={md(s.textAfter)} />}
 
   {
     s.note && (s.note.text || s.note.title) && (

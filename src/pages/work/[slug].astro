@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import Icon from '../../components/Icon.astro';
 import CaseSection from '../../components/CaseSection.astro';
-import { url, slugify } from '../../config/site';
+import { url } from '../../config/site';
 import '../../styles/case-study.css';
 
 export async function getStaticPaths() {
@@ -25,42 +25,50 @@ interface Props {
 
 const { project, next } = Astro.props;
 const d = project.data;
-const { Content, headings } = await render(project);
-// Table of contents: the editor's sections first, then any headings in the optional body text
-const toc = [
-  ...d.sections.map((s) => ({ slug: slugify(s.heading), text: s.heading })),
-  ...headings.filter((h) => h.depth === 2),
-];
+const { Content } = await render(project);
 const hasBody = project.body ? project.body.trim().length > 0 : false;
 const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'png' });
 
 const meta = [
-  { k: 'My role', v: d.role },
+  { k: 'Role', v: d.role },
   { k: 'Timeline', v: d.timeline },
   { k: 'Platform', v: d.platform },
   { k: 'Team', v: d.team },
   { k: 'Tools', v: d.tools.join(', ') },
-  { k: 'Project type', v: d.context ? `${d.type} · ${d.context}` : d.type },
+  { k: 'Type', v: d.context ? `${d.type} · ${d.context}` : d.type },
 ].filter((m) => m.v);
+const tldr = [
+  { k: 'Problem', v: d.tldr.problem },
+  { k: 'What I did', v: d.tldr.did },
+  { k: 'Result', v: d.tldr.outcome },
+];
 ---
 
 <Base title={`${d.title} — case study`} description={d.summary} image={og.src} type="article">
   <article class="cs">
-    <header class="cs-head wrap">
+    <div class="wrap cs-top">
       <a class="back" href={`${url('')}#work`}><Icon name="arrow-left" /> All work</a>
-      <ul class="chips" aria-label="Categories">{d.tags.map((t) => <li>{t}</li>)}</ul>
-      <h1>
-        <span class="cs-name">{d.title}</span>
-        {d.headline}
-      </h1>
-      <p class="cs-summary">{d.summary}</p>
-      {
-        d.statusNote && (
-          <p class="cs-status">
-            <span class="label">Honest status</span> {d.statusNote}
-          </p>
-        )
-      }
+      <div class="cs-cover">
+        <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600, 2000]} sizes="(min-width: 82rem) 80rem, 100vw" loading="eager" />
+      </div>
+    </div>
+
+    <header class="cs-head wrap">
+      <div class="cs-title">
+        <ul class="chips" aria-label="Categories">{d.tags.map((t) => <li>{t}</li>)}</ul>
+        <h1>
+          <span class="cs-name">{d.title}</span>
+          {d.headline}
+        </h1>
+        <p class="cs-summary">{d.summary}</p>
+        {
+          d.statusNote && (
+            <p class="cs-status">
+              <span class="label">Status</span> {d.statusNote}
+            </p>
+          )
+        }
+      </div>
       <dl class="cs-meta">
         {
           meta.map((m) => (
@@ -73,53 +81,25 @@ const meta = [
       </dl>
     </header>
 
-    <div class="cs-cover wrap">
-      <div class="cs-cover-frame">
-        <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600, 2000]} sizes="(min-width: 82rem) 80rem, 100vw" loading="eager" />
-      </div>
-    </div>
-
     <section class="cs-tldr wrap" aria-label="Summary">
-      <div>
-        <p class="label">The problem</p>
-        <p>{d.tldr.problem}</p>
-      </div>
-      <div>
-        <p class="label">What I did</p>
-        <p>{d.tldr.did}</p>
-      </div>
-      <div>
-        <p class="label">What came of it</p>
-        <p>{d.tldr.outcome}</p>
-      </div>
+      {
+        tldr.map((t, i) => (
+          <div>
+            <span class="tldr-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <p class="label">{t.k}</p>
+            <p>{t.v}</p>
+          </div>
+        ))
+      }
     </section>
 
-    <div class="cs-layout wrap">
-      {
-        toc.length > 2 && (
-          <nav class="cs-toc" aria-label="On this page">
-            <p class="label">On this page</p>
-            <ol>
-              {toc.map((h, i) => (
-                <li>
-                  <a href={`#${h.slug}`} data-toc={h.slug}>
-                    <span class="n">{String(i + 1).padStart(2, '0')}</span>
-                    {h.text}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )
-      }
-      <div class="cs-body prose">
-        {d.sections.map((s) => <CaseSection s={s} />)}
-        {hasBody && <Content />}
-      </div>
+    <div class="cs-body prose wrap">
+      {d.sections.map((s, i) => <CaseSection s={s} n={i + 1} />)}
+      {hasBody && <Content />}
     </div>
 
     {
-      next && (
+      next && next.id !== project.id && (
         <aside class="cs-next wrap" aria-label="Next case study">
           <a href={url(`work/${next.id}/`)}>
             <span class="label">Next case study</span>
@@ -133,25 +113,3 @@ const meta = [
 
   <Contact />
 </Base>
-
-<script>
-  // Highlight the current section in the table of contents.
-  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc]');
-  const map = new Map<string, HTMLAnchorElement>();
-  links.forEach((a) => map.set(a.dataset.toc!, a));
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          links.forEach((l) => l.removeAttribute('aria-current'));
-          map.get(e.target.id)?.setAttribute('aria-current', 'true');
-        }
-      });
-    },
-    { rootMargin: '-20% 0px -70% 0px' },
-  );
-  map.forEach((_, id) => {
-    const el = document.getElementById(id);
-    if (el) io.observe(el);
-  });
-</script>

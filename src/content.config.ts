@@ -16,12 +16,21 @@ const projects = defineCollection({
       images: z
         .array(z.object({ image: image(), alt: z.string().nullish(), caption: str }))
         .nullish(),
-      imageLayout: z.enum(['full', 'side-by-side', 'three-across']).nullish(),
+      imageLayout: z.enum(['full', 'side-by-side', 'three-across', 'showcase']).nullish(),
       stats: z.array(z.object({ number: z.string(), label: z.string() })).nullish(),
       colors: z.array(z.object({ name: z.string(), hex: z.string() })).nullish(),
       quotes: z.array(z.object({ quote: z.string(), by: str })).nullish(),
       cards: z.array(z.object({ title: z.string(), text: str })).nullish(),
-      decisions: z.array(z.object({ decision: z.string(), why: str })).nullish(),
+      decisions: z
+        .array(
+          z.object({
+            decision: z.string(),
+            why: str,
+            image: z.preprocess((v) => v || undefined, image().optional()),
+            alt: str,
+          }),
+        )
+        .nullish(),
       textAfter: str,
       note: z
         .object({ kind: z.enum(['research', 'assumption', 'planned']).nullish(), title: str, text: str })
