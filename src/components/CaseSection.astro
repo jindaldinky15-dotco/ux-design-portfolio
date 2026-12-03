@@ -1,0 +1,121 @@
+---
+/**
+ * Draws one case-study section from the editor's form fields.
+ * Order on the page: heading → text → images → numbers → colours →
+ * quotes → cards → decisions → more text → note.
+ */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { md, mdInline, slugify } from '../config/site';
+
+type Section = CollectionEntry<'projects'>['data']['sections'][number];
+interface Props {
+  s: Section;
+}
+const { s } = Astro.props;
+const images = s.images ?? [];
+const layout = s.imageLayout ?? (images.length > 1 ? 'side-by-side' : 'full');
+const noteLabels = { research: 'From research', assumption: 'Assumption to test', planned: 'Planned — not yet run' };
+---
+
+<section class="cs-section" aria-labelledby={slugify(s.heading)}>
+  <h2 id={slugify(s.heading)}>{s.heading}</h2>
+
+  {s.text && <Fragment set:html={md(s.text)} />}
+
+  {
+    images.length > 0 && (
+      <div class={layout === 'full' ? 'cs-stack' : 'cs-gallery'} data-count={layout === 'three-across' ? 3 : 2}>
+        {images.map((im) => (
+          <figure class="cs-figure">
+            <Image
+              src={im.image}
+              alt={im.alt ?? ''}
+              widths={layout === 'full' ? [640, 1024, 1600] : [360, 560, 800]}
+              sizes={layout === 'full' ? '(min-width: 64rem) 48rem, 100vw' : '(min-width: 40rem) 18rem, 100vw'}
+            />
+            {im.caption && <figcaption set:html={mdInline(im.caption)} />}
+          </figure>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    s.stats && s.stats.length > 0 && (
+      <div class="stats">
+        {s.stats.map((st) => (
+          <div>
+            <strong>{st.number}</strong>
+            <span>{st.label}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    s.colors && s.colors.length > 0 && (
+      <div class="swatches">
+        {s.colors.map((c) => (
+          <div>
+            <i style={`background:${c.hex}`} />
+            <span>
+              {c.name}
+              <br />
+              <code>{c.hex}</code>
+            </span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    s.quotes?.map((q) => (
+      <blockquote>
+        <p>“{q.quote.replace(/^[“"]|[”"]$/g, '')}”</p>
+        {q.by && <cite class="label">— {q.by}</cite>}
+      </blockquote>
+    ))
+  }
+
+  {
+    s.cards && s.cards.length > 0 && (
+      <ol class="cards">
+        {s.cards.map((c) => (
+          <li>
+            <h3>{c.title}</h3>
+            {c.text && <p set:html={mdInline(c.text)} />}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    s.decisions?.map((d) => (
+      <div class="decision">
+        <div>
+          <span class="label">Decision</span>
+          <h3>{d.decision}</h3>
+        </div>
+        <div>
+          <span class="label">Why</span>
+          {d.why && <p set:html={mdInline(d.why)} />}
+        </div>
+      </div>
+    ))
+  }
+
+  {s.textAfter && <Fragment set:html={md(s.textAfter)} />}
+
+  {
+    s.note && (s.note.text || s.note.title) && (
+      <div class="note" data-kind={s.note.kind ?? 'research'}>
+        <span class="label">{s.note.title || noteLabels[s.note.kind ?? 'research']}</span>
+        {s.note.text && <Fragment set:html={md(s.note.text)} />}
+      </div>
+    )
+  }
+</section>

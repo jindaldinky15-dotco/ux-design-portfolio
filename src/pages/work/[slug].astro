@@ -4,7 +4,8 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import Icon from '../../components/Icon.astro';
-import { url } from '../../config/site';
+import CaseSection from '../../components/CaseSection.astro';
+import { url, slugify } from '../../config/site';
 import '../../styles/case-study.css';
 
 export async function getStaticPaths() {
@@ -25,7 +26,12 @@ interface Props {
 const { project, next } = Astro.props;
 const d = project.data;
 const { Content, headings } = await render(project);
-const toc = headings.filter((h) => h.depth === 2);
+// Table of contents: the editor's sections first, then any headings in the optional body text
+const toc = [
+  ...d.sections.map((s) => ({ slug: slugify(s.heading), text: s.heading })),
+  ...headings.filter((h) => h.depth === 2),
+];
+const hasBody = project.body ? project.body.trim().length > 0 : false;
 const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'png' });
 
 const meta = [
@@ -107,7 +113,8 @@ const meta = [
         )
       }
       <div class="cs-body prose">
-        <Content />
+        {d.sections.map((s) => <CaseSection s={s} />)}
+        {hasBody && <Content />}
       </div>
     </div>
 

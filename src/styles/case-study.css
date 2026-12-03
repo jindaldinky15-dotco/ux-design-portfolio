@@ -357,7 +357,7 @@
   color: var(--signal);
   margin-bottom: var(--s-3);
 }
-.prose .cards h4 {
+.prose .cards h3 {
   font-size: var(--t-lg);
   color: var(--ink);
   margin-bottom: var(--s-2);
@@ -379,7 +379,7 @@
     grid-template-columns: 1fr 1.3fr;
   }
 }
-.prose .decision h4 {
+.prose .decision h3 {
   font-size: var(--t-lg);
   color: var(--ink);
 }
@@ -442,4 +442,33 @@
   background: none;
   padding: 0;
   font-size: var(--t-xs);
+}
+
+/* ─────────── Sections built from the editor ─────────── */
+.prose .cs-section > * + * {
+  margin-top: var(--s-4);
+}
+.prose .cs-section > h2 + * {
+  margin-top: var(--s-5);
+}
+.prose .cs-section:first-child h2 {
+  margin-top: 0;
+}
+.prose .cards h3,
+.prose .decision h3 {
+  margin-top: 0;
+  font-size: var(--t-lg);
+}
+.prose .cs-stack {
+  display: grid;
+  gap: var(--s-6);
+  margin: var(--s-7) 0;
+}
+.prose .cs-stack .cs-figure {
+  margin: 0;
+}
+.prose blockquote cite {
+  display: block;
+  font-style: normal;
+  margin-top: var(--s-3);
 }

@@ -2,90 +2,52 @@
 
 **Live site → https://dinky-jindal.vercel.app/**
 
-The source code of my portfolio website. It is built with [Astro](https://astro.build) and hosted for free on [Vercel](https://vercel.com). Every time a change is saved to the `main` branch, Vercel rebuilds and publishes the site in under a minute.
+Built with [Astro](https://astro.build), hosted free on [Vercel](https://vercel.com), and edited with forms in [Pages CMS](https://app.pagescms.org) — **no code needed**.
 
 ---
 
-## Where things live
+## How to edit the website (no code)
+
+1. Go to **https://app.pagescms.org** and click **Sign in with GitHub**.
+2. Choose **ux-design-portfolio**.
+3. In the left menu you'll see:
+   - **Case studies** — add or edit projects
+   - **Medium articles** — add your blog posts
+   - **Site settings & homepage text** — name, email, links, photo, résumé, headline, About text
+   - **Experience, education & skills**
+   - **Media** — upload images and your résumé PDF
+4. Change what you want in the boxes and click **Save**.
+5. Wait about a minute and refresh your website. That's it.
+
+### Add a new case study
+1. **Case studies → Add an entry.**
+2. Fill in the boxes at the top (name, headline, summary, cover image, role…).
+3. Under **Story sections**, click **Add an entry** for each chapter (e.g. *The problem*, *Research*, *Final design*). Each section can have text, images, big numbers, quotes, cards, decisions and an evidence box — leave anything you don't need empty.
+4. Untick **Draft** when you're ready to publish, then **Save**.
+
+### Change your photo or résumé
+**Site settings** → click the photo or résumé box → upload a new file → **Save**.
+
+### Add a Medium article
+**Medium articles → Add an entry** → paste the title, description and link → **Save**. The Writing section appears on the homepage automatically.
+
+### If something looks wrong
+Open your project on [vercel.com](https://vercel.com) → **Deployments**. A red **Error** means the last save broke something — open it to see the message, or undo by editing the same item again.
+
+---
+
+## Where things live (for developers)
 
 ```
-src/
-  config/site.ts            ← your name, email, LinkedIn, Medium, résumé file
-  data/profile.ts           ← About, experience, education, skills, tools
-  content/
-    projects/
-      tracto/               ← one folder per case study
-        index.md            ← the case study text + details
-        cover.webp …        ← its images
-    writing/                ← one small .md file per Medium article
-  pages/                    ← page layouts (you rarely need to touch these)
-  styles/                   ← colours, fonts, spacing (the design system)
-public/
-  resume/Dinky-Jindal-Resume.pdf   ← the résumé people download
-templates/
-  case-study-template.md    ← copy this for every new project
+.pages.yml                  ← the editor's form definitions
+src/data/site.json          ← site settings & homepage text
+src/data/profile.json       ← experience, education, skills
+src/content/projects/*.md   ← one file per case study (file name = URL)
+src/content/writing/*.md    ← one file per Medium article
+src/assets/                 ← images (photo, project images)
+public/resume/              ← résumé PDF
 ```
-
----
-
-## Add a new case study (no coding needed)
-
-You can do all of this on the GitHub website.
-
-1. **Export your images** from Figma as PNG or JPG (2x is fine — the site resizes them automatically). Name them simply, e.g. `cover.png`, `final-home.png`.
-2. Open the repository on GitHub → go to `src/content/projects/`.
-3. Click **Add file → Create new file**. In the name box type
-   `your-project-name/index.md` (the `/` creates the folder).
-4. Open `templates/case-study-template.md` in another tab, copy everything, and paste it in.
-5. Fill in the details at the top (title, summary, role, type…) and write your story underneath.
-   Set `draft: false` when you're ready. Click **Commit changes**.
-6. Go into your new folder and click **Add file → Upload files**. Drag in your images. Click **Commit changes**.
-7. Wait ~2 minutes. The project now appears on the homepage and has its own page at
-   `…/work/your-project-name/`.
-
-Use `order:` to choose its position on the homepage (1 = first).
-
-### Writing tips for case studies
-- Images: `![what the image shows](./file.png "caption")`
-- Two or three images **on the same line** appear side by side.
-- Copy-paste blocks (big numbers, insight cards, decisions, evidence labels) are in the template.
-- Label honestly: `research`, `assumption` or `planned` notes keep you credible.
-
----
-
-## Add a Medium article
-
-1. Go to `src/content/writing/`, open `_example-article.md`, and copy its contents.
-2. **Add file → Create new file**, name it e.g. `my-article.md`, paste, and fill in the title, description, link, date and read time.
-3. Set `draft: false` and commit. The **Writing** section appears on the homepage automatically.
-
-## Update your résumé
-
-Upload the new PDF to `public/resume/` with **exactly** the name `Dinky-Jindal-Resume.pdf` (GitHub will replace the old one). If your experience changed, also update `src/data/profile.ts`.
-
-## Change your photo
-
-Upload a new photo to `src/assets/` with **exactly** the name `dinky-jindal.jpg` (JPG, portrait, at least 800 px wide looks best). It's cropped to a 4:5 frame automatically.
-
-## Update contact details or links
-
-Edit `src/config/site.ts`. Paste your LinkedIn or Medium address between the quotes. A link left empty (`''`) is hidden automatically.
-
----
-
-## How publishing works
-
-- **GitHub** stores the code. **Vercel** watches the `main` branch and publishes every change automatically.
-- To check a deploy: open your project at [vercel.com](https://vercel.com) → **Deployments**, or look for the green tick next to the latest commit on GitHub. A red cross means something in the last change broke the build — open it to see which file and line.
-- `.github/workflows/deploy.yml` is a backup copy on GitHub Pages; it can be removed if you only want Vercel.
-- No database, no server, no API keys, no monthly cost.
-
-## Working on your own computer (optional)
-
-Requires [Node.js](https://nodejs.org) (LTS).
 
 ```bash
-npm install        # once
-npm run dev        # preview at http://localhost:4321 — updates as you save
-npm run build      # build the final site into /dist
+npm install && npm run dev   # local preview at http://localhost:4321
 ```

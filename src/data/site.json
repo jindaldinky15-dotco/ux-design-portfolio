@@ -1,0 +1,38 @@
+{
+  "name": "Dinky Jindal",
+  "role": "UI/UX & Product Designer",
+  "location": "Mysuru, India",
+  "availability": "Open to UI/UX and product design roles",
+  "email": "jindaldinky15@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/dinky-jindal-ux-designer/",
+  "medium": "",
+  "behance": "",
+  "dribbble": "",
+  "resume": "/resume/Dinky-Jindal-Resume.pdf",
+  "photo": "../../assets/dinky-jindal.jpg",
+  "photoAlt": "Dinky Jindal sitting at a café table with arms folded, smiling slightly at the camera.",
+  "photoCaption": "Fig. — Dinky, Mysuru",
+  "title": "Dinky Jindal — UI/UX & Product Designer",
+  "description": "UI/UX and product designer with a background in radiology and clinical teaching. I design products that turn complex health data and workflows into a clear next step.",
+  "hero": {
+    "line1": "Complex health",
+    "line2": "information,",
+    "line3": "made",
+    "highlight": "legible.",
+    "intro": "I'm Dinky, a UI/UX designer who trained and worked in **radiology**. Explaining imaging procedures to students and watching hospital workflows up close taught me how much depends on information being clear. Now I design products that turn dense data into **a clear next step**."
+  },
+  "readout": [
+    { "label": "Now", "value": "Executive PG Programme, UI/UX Design with Gen AI · IIT Roorkee" },
+    { "label": "Before", "value": "Bachelor’s in Radiology · Lecturer & radiological professional" },
+    { "label": "Focus", "value": "Health, wellness and data-heavy products" },
+    { "label": "Based in", "value": "Mysuru, India" }
+  ],
+  "about": {
+    "title": "From the imaging room to interface design.",
+    "lead": "I studied radiology, interned in a busy hospital imaging department, and then taught it. Most of that work came down to one thing: helping people understand complex information well enough to act on it.",
+    "body": "Watching clinical teams, patients and diagnostic staff coordinate around imaging workflows showed me how much depends on information reaching the right person in a form they can use. Teaching added the other half: breaking dense concepts into structured, step-by-step explanations.\n\nI love empathising with people, and that is what drew me to UX. I'm now in IIT Roorkee's Executive Postgraduate Programme in UI/UX Design with Generative AI, and studying for an MA in English alongside it. I want to build products that feel calm and trustworthy, especially where health and data meet."
+  },
+  "contactHeadline": "Have a complicated product",
+  "contactHighlight": "that needs to read simply?",
+  "contactEnd": "Let's talk."
+}

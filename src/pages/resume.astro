@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { site, url } from '../config/site';
-import { experience, education, skills, tools } from '../data/profile';
+import { site, profile, url } from '../config/site';
+const { experience, education, skills, tools, achievements } = profile;
 
 const pdf = url(site.resume);
 ---
@@ -80,11 +80,7 @@ const pdf = url(site.resume);
         </section>
         <section aria-labelledby="r-awards">
           <h2 id="r-awards" class="label spaced">Achievements</h2>
-          <ul class="ach">
-            <li>Active participant in the OHDSI community, contributing to global health data science initiatives.</li>
-            <li>Supported research activities involving data management and medical research projects for two years.</li>
-            <li>Contributed to improving departmental knowledge transfer, clinical learning and workflow practices.</li>
-          </ul>
+          <ul class="ach">{achievements.map((a) => <li>{a}</li>)}</ul>
         </section>
       </aside>
     </div>

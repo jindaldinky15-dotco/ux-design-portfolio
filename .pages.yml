@@ -1,0 +1,320 @@
+# Configuration for the visual editor at https://app.pagescms.org
+# It turns the website's content into simple forms. You don't need to edit this file.
+
+media:
+  - name: images
+    label: Images
+    input: src/assets
+    output: ../../assets
+    categories: [image]
+  - name: resume
+    label: Résumé PDF
+    input: public/resume
+    output: /resume
+    extensions: [pdf]
+
+content:
+  # ─────────────── CASE STUDIES ───────────────
+  - name: projects
+    label: Case studies
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields: [title, type, order, draft]
+      sort: [order, title]
+    fields:
+      - name: title
+        label: Project name
+        type: string
+        required: true
+        description: Short name, e.g. "Tracto". Also becomes the page address.
+      - name: headline
+        label: Headline
+        type: string
+        required: true
+        description: One line about what the product does for people.
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+        description: Two sentences — who it's for, the problem, what you designed.
+      - name: cover
+        label: Cover image
+        type: image
+        required: true
+        options:
+          media: images
+          path: src/assets/projects
+      - name: coverAlt
+        label: Cover image description (for screen readers)
+        type: string
+        required: true
+      - name: tags
+        label: Categories
+        type: string
+        list: true
+      - name: type
+        label: Project type (be accurate)
+        type: select
+        required: true
+        default: Self-initiated
+        options:
+          values: [Self-initiated, Academic, Freelance, Professional, Team project]
+      - name: context
+        label: Context (optional)
+        type: string
+        description: e.g. "IIT Roorkee UI/UX programme"
+      - name: role
+        label: My role
+        type: string
+        required: true
+      - name: timeline
+        label: Timeline
+        type: string
+        required: true
+        description: e.g. "Dec 2026 · 3 weeks"
+      - name: platform
+        label: Platform (optional)
+        type: string
+      - name: team
+        label: Team (optional)
+        type: string
+        description: e.g. "Solo" or "With 2 classmates — I led research and UI"
+      - name: tools
+        label: Tools
+        type: string
+        list: true
+      - name: statusNote
+        label: Honest status note (optional)
+        type: text
+        description: e.g. what hasn't been tested yet. Shown in a highlighted box at the top.
+      - name: tldr
+        label: Quick summary (top of the page and homepage card)
+        type: object
+        fields:
+          - { name: problem, label: The problem, type: text, required: true }
+          - { name: did, label: What I did, type: text, required: true }
+          - { name: outcome, label: What came of it (only real results), type: text, required: true }
+      - name: order
+        label: Position on homepage (1 = first)
+        type: number
+        default: 99
+      - name: draft
+        label: Draft (hidden from the website)
+        type: boolean
+        default: true
+      - name: sections
+        label: Story sections
+        type: object
+        list: true
+        description: Each section is one chapter of the case study, e.g. "The problem", "Research", "Final design". Fill in only the parts you need — empty parts are hidden.
+        fields:
+          - name: heading
+            label: Section heading
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: rich-text
+          - name: images
+            label: Images
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Image
+                type: image
+                required: true
+                options:
+                  media: images
+                  path: src/assets/projects
+              - { name: alt, label: Describe the image (for screen readers), type: string }
+              - { name: caption, label: Caption (shown under the image), type: string }
+          - name: imageLayout
+            label: Image layout
+            type: select
+            default: full
+            options:
+              values: [full, side-by-side, three-across]
+          - name: stats
+            label: Big numbers
+            type: object
+            list: true
+            fields:
+              - { name: number, label: Number, type: string, required: true }
+              - { name: label, label: What it counts, type: string, required: true }
+          - name: colors
+            label: Colour swatches (for design systems)
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Colour name, type: string, required: true }
+              - { name: hex, label: "Hex code (e.g. #0E141A)", type: string, required: true }
+          - name: quotes
+            label: Quotes (real participant quotes only)
+            type: object
+            list: true
+            fields:
+              - { name: quote, label: Quote, type: text, required: true }
+              - { name: by, label: Who said it, type: string }
+          - name: cards
+            label: Cards (insights, findings, ideas)
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Card title, type: string, required: true }
+              - { name: text, label: Card text, type: text }
+          - name: decisions
+            label: Design decisions
+            type: object
+            list: true
+            fields:
+              - { name: decision, label: Decision, type: string, required: true }
+              - { name: why, label: Why, type: text }
+          - name: textAfter
+            label: More text (shown after the images, numbers and cards)
+            type: rich-text
+          - name: note
+            label: Evidence label box (optional)
+            type: object
+            fields:
+              - name: kind
+                label: Kind
+                type: select
+                options:
+                  values: [research, assumption, planned]
+              - { name: title, label: Box title, type: string }
+              - { name: text, label: Box text, type: text }
+
+  # ─────────────── MEDIUM ARTICLES ───────────────
+  - name: writing
+    label: Medium articles
+    type: collection
+    path: src/content/writing
+    filename: "{primary}.md"
+    format: yaml-frontmatter
+    view:
+      primary: title
+      fields: [title, date, draft]
+      sort: [date]
+    fields:
+      - { name: title, label: Article title, type: string, required: true }
+      - { name: description, label: Short description, type: text, required: true }
+      - { name: link, label: Medium link, type: string, required: true }
+      - name: date
+        label: Published on
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - { name: readTime, label: Read time (e.g. 5 min read), type: string }
+      - name: cover
+        label: Cover image (optional)
+        type: image
+        options:
+          media: images
+          path: src/assets/writing
+      - { name: coverAlt, label: Cover image description, type: string }
+      - name: draft
+        label: Draft (hidden from the website)
+        type: boolean
+        default: false
+
+  # ─────────────── SITE SETTINGS ───────────────
+  - name: site
+    label: Site settings & homepage text
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Your name, type: string, required: true }
+      - { name: role, label: Your title, type: string, required: true }
+      - { name: location, label: Location, type: string }
+      - { name: availability, label: Availability line, type: string }
+      - { name: email, label: Email, type: string, required: true }
+      - { name: linkedin, label: LinkedIn link, type: string }
+      - { name: medium, label: Medium profile link, type: string }
+      - { name: behance, label: Behance link, type: string }
+      - { name: dribbble, label: Dribbble link, type: string }
+      - name: resume
+        label: Résumé PDF
+        type: file
+        options:
+          media: resume
+      - name: photo
+        label: Your photo
+        type: image
+        options:
+          media: images
+      - { name: photoAlt, label: Photo description (for screen readers), type: string }
+      - { name: photoCaption, label: Photo caption, type: string }
+      - { name: title, label: Browser tab / Google title, type: string }
+      - { name: description, label: Google & link-preview description, type: text }
+      - name: hero
+        label: Homepage headline
+        type: object
+        fields:
+          - { name: line1, label: Line 1, type: string }
+          - { name: line2, label: Line 2, type: string }
+          - { name: line3, label: Line 3, type: string }
+          - { name: highlight, label: "Highlighted words (blue italic, end of line 3)", type: string }
+          - { name: intro, label: Intro paragraph (use **bold** for emphasis), type: text }
+      - name: readout
+        label: Facts row under the headline
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - name: about
+        label: About section
+        type: object
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: lead, label: Large opening sentence, type: text }
+          - { name: body, label: Main text, type: rich-text }
+      - { name: contactHeadline, label: Contact headline — start, type: string }
+      - { name: contactHighlight, label: Contact headline — highlighted part, type: string }
+      - { name: contactEnd, label: Contact headline — end, type: string }
+
+  # ─────────────── EXPERIENCE & SKILLS ───────────────
+  - name: profile
+    label: Experience, education & skills
+    type: file
+    path: src/data/profile.json
+    format: json
+    fields:
+      - name: strengths
+        label: Strengths (About section)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: body, label: Text, type: text }
+          - { name: source, label: Where it comes from, type: string }
+      - name: experience
+        label: Work experience
+        type: object
+        list: true
+        fields:
+          - { name: role, label: Job title, type: string, required: true }
+          - { name: org, label: Organisation, type: string, required: true }
+          - { name: place, label: Place & type, type: string }
+          - { name: period, label: Dates, type: string }
+          - { name: points, label: What I did, type: text, list: true }
+          - { name: transfer, label: How it carries into design, type: string }
+      - name: education
+        label: Education
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Degree / programme, type: string, required: true }
+          - { name: org, label: Institution, type: string }
+          - { name: period, label: Dates, type: string }
+      - { name: skills, label: Skills, type: string, list: true }
+      - { name: tools, label: Tools, type: string, list: true }
+      - { name: learning, label: Currently learning, type: string, list: true }
+      - { name: achievements, label: Achievements (résumé page), type: text, list: true }

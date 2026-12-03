@@ -1,15 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
-// Your photo — replace src/assets/dinky-jindal.jpg to change it
-import portrait from '../assets/dinky-jindal.jpg';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import WritingCard from '../components/WritingCard.astro';
 import Contact from '../components/Contact.astro';
 import Icon from '../components/Icon.astro';
-import { site, url } from '../config/site';
-import { strengths, experience, education, skills, tools, learning } from '../data/profile';
+import { site, profile, url, md, mdInline } from '../config/site';
+const { strengths, experience, education, skills, tools, learning } = profile;
+
+// The photo chosen in Site settings (any image inside src/assets/)
+const allImages = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', {
+  eager: true,
+});
+const photoKey = site.photo ? `../assets/${site.photo.split('assets/').pop()}` : '';
+const portrait = allImages[photoKey]?.default;
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
@@ -29,18 +35,14 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
       </div>
 
       <h1 id="hero-title" class="hero-title">
-        <span class="line">Complex health</span>
-        <span class="line">information,</span>
-        <span class="line">made <em>legible.</em></span>
+        <span class="line">{site.hero.line1}</span>
+        <span class="line">{site.hero.line2}</span>
+        <span class="line">{site.hero.line3} <em>{site.hero.highlight}</em></span>
         <span class="scan" aria-hidden="true"></span>
       </h1>
 
       <div class="hero-bottom">
-        <p class="lead">
-          I'm Dinky, a UI/UX designer who trained and worked in <strong>radiology</strong>. Explaining imaging
-          procedures to students and watching hospital workflows up close taught me how much depends on information being
-          clear. Now I design products that turn dense data into <strong>a clear next step</strong>.
-        </p>
+        <p class="lead" set:html={mdInline(site.hero.intro)} />
         <div class="ctas">
           <a class="btn btn--primary" href="#work" data-dir="down">See selected work <Icon name="arrow-down" /></a>
           <a class="btn" href={url('resume/')}>View résumé <Icon name="arrow-right" /></a>
@@ -48,22 +50,14 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
       </div>
 
       <dl class="readout">
-        <div>
-          <dt class="label">Now</dt>
-          <dd>Executive PG Programme, UI/UX Design with Gen AI · IIT Roorkee</dd>
-        </div>
-        <div>
-          <dt class="label">Before</dt>
-          <dd>Bachelor’s in Radiology · Lecturer &amp; radiological professional</dd>
-        </div>
-        <div>
-          <dt class="label">Focus</dt>
-          <dd>Health, wellness and data-heavy products</dd>
-        </div>
-        <div>
-          <dt class="label">Based in</dt>
-          <dd>{site.location}</dd>
-        </div>
+        {
+          site.readout.map((r) => (
+            <div>
+              <dt class="label">{r.label}</dt>
+              <dd>{r.value}</dd>
+            </div>
+          ))
+        }
       </dl>
     </div>
   </section>
@@ -87,38 +81,32 @@ const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort
     <div class="wrap">
       <div class="section-head">
         <p class="label">02 — About</p>
-        <h2 id="about-title">From the imaging room to interface design.</h2>
+        <h2 id="about-title">{site.about.title}</h2>
       </div>
 
       <div class="about-grid">
         <div class="story" data-reveal>
-          <p class="big">
-            I studied radiology, interned in a busy hospital imaging department, and then taught it. Most of that work
-            came down to one thing: helping people understand complex information well enough to act on it.
-          </p>
-          <p>
-            Watching clinical teams, patients and diagnostic staff coordinate around imaging workflows showed me how
-            much depends on information reaching the right person in a form they can use. Teaching added the other half:
-            breaking dense concepts into structured, step-by-step explanations.
-          </p>
-          <p>
-            I love empathising with people, and that is what drew me to UX. I'm now in IIT Roorkee's Executive
-            Postgraduate Programme in UI/UX Design with Generative AI, and studying for an MA in English alongside it. I
-            want to build products that feel calm and trustworthy, especially where health and data meet.
-          </p>
+          <p class="big">{site.about.lead}</p>
+          <Fragment set:html={md(site.about.body)} />
         </div>
 
         <aside class="facts" aria-label="Photo, skills and tools" data-reveal>
-          <figure class="portrait">
-            <span class="corner" aria-hidden="true">R</span>
-            <Image
-              src={portrait}
-              alt="Dinky Jindal sitting at a café table with arms folded, smiling slightly at the camera."
-              widths={[320, 480, 600]}
-              sizes="(min-width: 60rem) 26rem, 100vw"
-            />
-            <figcaption class="label">Fig. — Dinky, Mysuru</figcaption>
-          </figure>
+          {
+            portrait && (
+              <figure class="portrait">
+                <span class="corner" aria-hidden="true">
+                  R
+                </span>
+                <Image
+                  src={portrait}
+                  alt={site.photoAlt || site.name}
+                  widths={[320, 480, 600, 800]}
+                  sizes="(min-width: 60rem) 26rem, 100vw"
+                />
+                {site.photoCaption && <figcaption class="label">{site.photoCaption}</figcaption>}
+              </figure>
+            )
+          }
           <div>
             <p class="label">Skills</p>
             <ul class="chips">{skills.map((s) => <li>{s}</li>)}</ul>
