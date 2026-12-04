@@ -105,6 +105,7 @@ const noteLabels = { research: 'From research', assumption: 'Assumption to test'
         <div class="decision-copy">
           <span class="label label--signal">Decision {String(i + 1).padStart(2, '0')}</span>
           <h3>{d.decision}</h3>
+          {d.why && <span class="label why">Why</span>}
           {d.why && <p set:html={mdInline(d.why)} />}
         </div>
       </div>

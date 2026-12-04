@@ -26,8 +26,8 @@ tldr:
 order: 1
 draft: false
 sections:
-  - heading: The brief
-    text: Design a tracker that does more than count. Each screen should answer one question — **how am I doing, and what should I do next?**
+  - heading: The problem
+    text: Fitness apps and smartwatches are good at collecting numbers — steps, heart rate, sleep, calories. They are much less good at saying what those numbers mean. I set out to design a tracker where each screen answers one question — **how am I doing, and what should I do next?**
     cards:
       - title: Too many numbers
         text: Steps, heart rate, sleep and calories, with little explanation.
@@ -36,26 +36,12 @@ sections:
       - title: Logging is a chore
         text: Typing every meal is where most people give up.
 
-  - heading: The final screens
-    text: Three screens, one job each.
-    imageLayout: showcase
-    images:
-      - image: ../../assets/projects/tracto/hifi-nutrition.webp
-        alt: "Nutrition screen: 1,840 of 2,400 kcal with 560 remaining, macro targets, hydration buttons and a meal timeline."
-        caption: Nutrition
-      - image: ../../assets/projects/tracto/hifi-home.webp
-        alt: "Home screen: readiness score 88 out of 100, sleep and resting heart rate, quick actions and a daily summary."
-        caption: Home
-      - image: ../../assets/projects/tracto/hifi-activity.webp
-        alt: "Activity screen: 22 hours until optimal readiness, a weekly strain report and an evening tempo run."
-        caption: Activity
-
   - heading: Exploring ideas
     text: Eight quick sketches of the home screen, each a different answer to *“what should someone see first?”*
     images:
       - image: ../../assets/projects/tracto/crazy-8s.webp
         alt: "Eight quick wireframe sketches: big ring only, morning check-in, one-day timeline, coach chat, swipe-card stack, week-first calendar, build-your-own widgets, and today's one thing."
-        caption: Crazy 8s. Three of these made it into the final design.
+        caption: Crazy 8s. Rather than pick one winner, I gave each screen the sketch that suited its job.
     imageLayout: full
     cards:
       - title: Home — one big ring
@@ -65,7 +51,7 @@ sections:
       - title: Activity — week first
         text: The week at a glance, today's workout below.
 
-  - heading: Sketch to screen
+  - heading: From wireframe to final design
     text: Greyscale first to fix the hierarchy, then colour only where it means something.
     imageLayout: side-by-side
     images:
@@ -74,23 +60,23 @@ sections:
         caption: Home — wireframe
       - image: ../../assets/projects/tracto/hifi-home.webp
         alt: "Final Home screen with a readiness score of 88 and a recommended training window."
-        caption: Home — final
+        caption: "**Home — final.** The readiness score sits at the top, with sleep, resting heart rate and quick actions below it."
       - image: ../../assets/projects/tracto/lofi-nutrition.webp
         alt: "Low-fidelity Nutrition wireframe: a ring, three target tiles, a hydration bar and a meal list."
         caption: Nutrition — wireframe
       - image: ../../assets/projects/tracto/hifi-nutrition.webp
         alt: "Final Nutrition screen with calories remaining, macros, hydration buttons and a meal timeline."
-        caption: Nutrition — final
+        caption: "**Nutrition — final.** Calories left for the day, macro targets, one-tap water buttons and a meal timeline."
       - image: ../../assets/projects/tracto/lofi-activity.webp
         alt: "Low-fidelity Activity wireframe: a recovery card, weekday icons, a route chart and stat tiles."
         caption: Activity — wireframe
       - image: ../../assets/projects/tracto/hifi-activity.webp
         alt: "Final Activity screen with readiness time, weekly strain and an evening run."
-        caption: Activity — final
+        caption: "**Activity — final.** Time until you're ready to train again, the week's strain, then today's run."
 
   - heading: Key design decisions
     decisions:
-      - decision: Every number comes with a next step
+      - decision: A suggestion beside every score
         why: A readiness score of 88 becomes “your best training window is 17:30–19:00”.
         image: ../../assets/projects/tracto/hifi-home.webp
         alt: Home screen with the readiness score and a recommended training window.

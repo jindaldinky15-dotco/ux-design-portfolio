@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import Icon from '../../components/Icon.astro';
 import CaseSection from '../../components/CaseSection.astro';
-import { url } from '../../config/site';
+import { url, slugify } from '../../config/site';
 import '../../styles/case-study.css';
 
 export async function getStaticPaths() {
@@ -93,9 +93,26 @@ const tldr = [
       }
     </section>
 
-    <div class="cs-body prose wrap">
-      {d.sections.map((s, i) => <CaseSection s={s} n={i + 1} />)}
-      {hasBody && <Content />}
+    <div class="cs-layout wrap">
+      <nav class="cs-toc" aria-label="On this page">
+        <p class="label">On this page</p>
+        <ol>
+          {
+            d.sections.map((s, i) => (
+              <li>
+                <a href={`#${slugify(s.heading)}`}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {s.heading}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <div class="cs-body prose">
+        {d.sections.map((s, i) => <CaseSection s={s} n={i + 1} />)}
+        {hasBody && <Content />}
+      </div>
     </div>
 
     {

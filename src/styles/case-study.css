@@ -468,3 +468,65 @@
   color: var(--ink-3);
   font-weight: 400;
 }
+
+/* On this page — numbered list beside the story */
+.cs-layout {
+  display: grid;
+  gap: var(--s-6);
+}
+.cs-toc {
+  background: var(--paper-2);
+  border-radius: 14px;
+  padding: var(--s-4) var(--s-5);
+}
+.cs-toc .label {
+  margin: 0 0 var(--s-3);
+  color: var(--ink-3);
+}
+.cs-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.cs-toc a {
+  display: flex;
+  gap: var(--s-3);
+  padding: 0.35rem 0;
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: var(--t-sm);
+}
+.cs-toc a span {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--signal);
+  padding-top: 0.15rem;
+}
+.cs-toc a:hover {
+  color: var(--signal);
+}
+.cs-section h2 {
+  scroll-margin-top: 6rem;
+}
+@media (min-width: 64rem) {
+  .cs-layout {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--s-8);
+    align-items: start;
+  }
+  .cs-toc {
+    position: sticky;
+    top: 6rem;
+    background: none;
+    padding: 0;
+    border-left: 1px solid var(--line);
+    padding-left: var(--s-4);
+  }
+}
+.decision-copy .why {
+  display: block;
+  color: var(--ink-3);
+  margin-bottom: var(--s-1);
+}
