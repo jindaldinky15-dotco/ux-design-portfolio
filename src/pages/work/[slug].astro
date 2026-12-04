@@ -45,6 +45,7 @@ const tldr = [
 ---
 
 <Base title={`${d.title} — case study`} description={d.summary} image={og.src} type="article">
+  <div class="cs-progress" aria-hidden="true"><span class="cs-progress-fill"></span></div>
   <article class="cs">
     <div class="wrap cs-top">
       <a class="back" href={`${url('')}#work`}><Icon name="arrow-left" /> All work</a>
@@ -130,3 +131,42 @@ const tldr = [
 
   <Contact />
 </Base>
+
+<script>
+  // Left-side progress: fill the line as you read and highlight the current section.
+  const body = document.querySelector<HTMLElement>('.cs-body');
+  const fill = document.querySelector<HTMLElement>('.cs-progress-fill');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.cs-toc a')];
+  const heads = links
+    .map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    .filter((h): h is HTMLElement => !!h);
+
+  function update() {
+    if (!body || !fill) return;
+    const r = body.getBoundingClientRect();
+    const view = window.innerHeight * 0.35;
+    const p = Math.min(1, Math.max(0, (view - r.top) / (r.height - window.innerHeight * 0.4)));
+    fill.style.transform = `scaleY(${p})`;
+    let current = -1;
+    heads.forEach((h, i) => {
+      if (h.getBoundingClientRect().top < view) current = i;
+    });
+    links.forEach((a, i) => {
+      a.classList.toggle('is-done', i < current);
+      if (i === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      update();
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+</script>

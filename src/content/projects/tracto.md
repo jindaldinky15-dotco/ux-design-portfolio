@@ -1,7 +1,7 @@
 ---
 title: Tracto
 headline: Health data that tells you what to do next
-summary: A mobile app for recording health metrics such as fitness activity, recovery, heart rate and nutrition, and turning each number into a clear next step.
+summary: A health and fitness tracking app that brings activity, nutrition, hydration, sleep and recovery into one place — so tracking feels like a small part of the day, not a chore.
 cover: ../../assets/projects/tracto/cover-case.webp
 coverAlt: "Tracto Healthcare case study cover: a hand holding a phone showing the Tracto home screen with a readiness score of 88, next to the project title and the details UI/UX design, 7 days, mobile app."
 tags:
@@ -11,7 +11,7 @@ tags:
   - Design system
 type: Self-initiated
 context: IIT Roorkee UI/UX programme
-role: UI/UX designer — concepts, wireframes, UI and design system
+role: UI/UX designer — research, concepts, wireframes, UI and design system
 timeline: Nov 2026 · 7 days
 platform: Mobile app, paired with a smartwatch
 team: Solo
@@ -20,21 +20,59 @@ tools:
   - FigJam
 statusNote: Not tested with users yet. A usability study is the next step.
 tldr:
-  problem: Fitness apps collect plenty of numbers but rarely say what they mean or what to do with them.
-  did: Eight quick concepts, three core screens and a small design system, in seven days.
-  outcome: High-fidelity Home, Nutrition and Activity screens where each key number comes with a next step.
+  problem: Busy professionals want to stay healthy, but tracking sleep, food, water and exercise in separate places feels like extra work.
+  did: Looked at existing tracking apps, sketched eight concepts, and designed three core screens and a small design system in seven days.
+  outcome: One app for activity, nutrition, hydration, sleep and recovery, where each key number comes with a next step.
 order: 1
 draft: false
 sections:
   - heading: The problem
-    text: Fitness apps and smartwatches are good at collecting numbers — steps, heart rate, sleep, calories. They are much less good at saying what those numbers mean. I set out to design a tracker where each screen answers one question — **how am I doing, and what should I do next?**
+    text: |-
+      **Health is more than just exercise.** Coming from a healthcare background, I've seen how nutrition, hydration, activity and rest all add up. But with busy routines, keeping track of these habits isn't easy.
+
+      **Meet Manisha**, a working professional whose busy schedule leaves little time for her health. Between work, commuting and everyday responsibilities, she finds it hard to stay consistent with exercise, keep track of what she eats, drink enough water and get proper rest.
+
+      She wants a healthier lifestyle, but tracking everything separately feels like one more task in an already full day. That was the opportunity: **a health tracker that fits into her routine instead of adding to it.**
     cards:
-      - title: Too many numbers
-        text: Steps, heart rate, sleep and calories, with little explanation.
-      - title: No next step
-        text: A score of 88 means nothing until it suggests an action.
+      - title: Too many places
+        text: Sleep, food, water and workouts each live in a different app or nowhere at all.
+      - title: Too little time
+        text: Work and commuting leave only a few minutes a day for her health.
       - title: Logging is a chore
         text: Typing every meal is where most people give up.
+
+  - heading: Research
+    text: |-
+      **It's not that she doesn't care about her health. She just needs something simpler.**
+
+      I looked at a few existing health-tracking apps and how they help people follow their everyday habits. I wanted to understand how several health metrics could sit together on one screen without making tracking feel like another chore.
+
+  - heading: What I learned
+    text: Looking at existing apps and at Manisha's day shaped five ideas that guided the design.
+    cards:
+      - title: Design for the person
+        text: Start from one person's real needs, not a generic user.
+      - title: Looks matter
+        text: People choose fitness bands for how they look as much as for what they track.
+      - title: Encourage, don't pressure
+        text: Tracking should feel encouraging, not like pressure to hit numbers.
+      - title: Health is a whole
+        text: Sleep, food, water and rest, not just exercise.
+      - title: Make the day easier
+        text: Good design takes effort out of everyday tasks instead of adding to them.
+
+  - heading: Defining the direction
+    text: |-
+      **Bringing her everyday health into one place.** Tracto brings activity, nutrition, hydration, sleep and recovery together, with a simple dashboard, visual progress and quick logging, so Manisha can check in, log a habit and move on.
+
+      I focused on three parts of her routine:
+    cards:
+      - title: Daily health
+        text: Sleep, recovery and everyday health metrics.
+      - title: Nutrition
+        text: Meals, calorie intake and hydration.
+      - title: Activity
+        text: Workouts, movement and daily progress.
 
   - heading: Exploring ideas
     text: Eight quick sketches of the home screen, each a different answer to *“what should someone see first?”*
