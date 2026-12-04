@@ -114,6 +114,17 @@ sections:
       - title: Accessibility
         text: Rules for contrast, touch targets and text size.
 
+  - heading: Reflection
+    cards:
+      - title: A number alone doesn't help anyone
+        text: I expected the hard part to be fitting all the data on screen. The real problem was that a score like 88 means nothing on its own. Once I added a plain suggestion next to it, the screen finally made sense.
+      - title: Choosing what not to show
+        text: A health app could show dozens of metrics. With only seven days, I had to decide what each screen was for. Home answers “how am I today?” and everything else moved down or onto another screen.
+      - title: Show the wireframes to people earlier
+        text: I moved from sketches to final screens quickly. Next time I'd put the greyscale wireframes in front of two or three people before adding colour, because changes are cheapest at that stage.
+      - title: Design for bad days, not perfect ones
+        text: Real tracking is messy — a forgotten meal, a watch that didn't sync. A good design should still help on those days, and that's what I want to build into the next version and my next project.
+
   - heading: What's next
     cards:
       - title: Test it
