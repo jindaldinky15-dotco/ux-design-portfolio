@@ -1,9 +1,9 @@
 ---
 title: Progress App
 headline: School updates a parent can act on, not scroll past
-summary: A parent–teacher progress app for primary schools in India. Parents get one clear monthly card about their child, in their own language, with a simple way to reply. Teachers with 40 children fill it in with a few taps.
+summary: A progress app for primary schools in India. Parents get one monthly card about their child, in their own language, and a simple way to reply. Teachers fill it in with a few taps.
 cover: ../../assets/projects/progress-app/cover-case.webp
-coverAlt: "Progress App case study cover: three phone screens on a teal panel showing a parent's monthly progress card, the weekly home check and a teacher rating a child, next to the project title and the details UX research and design, parents and teachers, mobile app."
+coverAlt: "Progress App case study cover: three phones showing the weekly home check, a parent's progress card and a teacher rating a child."
 tags:
   - EdTech
   - Mobile app
@@ -20,150 +20,164 @@ tools:
   - Google Sheets
 statusNote: Concept and prototype. Not tested with users yet; usability sessions with parents and teachers are next.
 tldr:
-  problem: Parents of young children hear about school through busy WhatsApp groups and one-way apps. They miss notices, can't reply easily, and some can't read the language.
-  did: Interviewed parents, then designed three rounds that turned three separate features into one parent–teacher loop on a fixed monthly rhythm.
-  outcome: Five core screens for parents and teachers, built on a v1 design system made for slow and multilingual reading.
+  problem: Parents hear about school through busy WhatsApp groups. They miss notices, can't easily reply, and some struggle with English.
+  did: Interviewed parents, looked at four existing apps, and designed three rounds that joined three separate screens into one parent–teacher loop.
+  outcome: Five screens for parents and teachers and a small design system, ready to test.
 order: 0
 draft: false
 sections:
-  - heading: The problem
+  - heading: A phone full of school messages
     text: |-
-      **Parents get more school messages than ever, and still miss what matters.**
+      In many Indian primary schools, a parent hears about school through a class WhatsApp group, sometimes a school app, and a meeting once a month.
 
-      In many Indian primary schools, a parent hears about school through a class WhatsApp group, a school app and a monthly parent–teacher meeting. None of them answers the simple question every parent has: *how is my child doing, and what can I do about it?*
+      **There are plenty of messages, but no picture.** Homework, notices and reminders arrive from several teachers at once. Important things sink. And none of it answers what a parent actually wants to know: *how is my child doing, and how can I help at home?*
 
-      Teachers are stretched too. A class teacher may have **40 children**, and anything that adds work for them won't get filled in, so parents end up with nothing.
-    cards:
-      - title: Too many messages
-        text: Several subject teachers post at once. An assessment posted a week ago is buried under today's homework.
-      - title: Only one way
-        text: Teachers post and parents follow. A call back can take a while, and texting a teacher can feel rude.
-      - title: Not in my language
-        text: Updates come in English. Parents who read Hindi or Tamil more easily ask other parents what a message means.
+      Teachers are stretched too. A class teacher can have 40 children, so anything that adds work for them won't get used.
 
-  - heading: Research
-    text: |-
-      **I asked parents to show me their last school message.**
-
-      I ran 30-minute semi-structured interviews with parents of children in classes 1 to 5. A short screener kept only parents who had sent or received a progress message in the past month. The core of each session was recent stories: parents scrolled through their own WhatsApp and school app while we talked, so I saw real messages instead of opinions about them.
-
-      *Interview flow: screener → warm-up (who tracks school at home) → recent stories → frustrations and workarounds → wrap-up.*
-    cards:
-      - title: Parent A · child in class 4
-        text: Uses a WhatsApp group and a school app with daily notes. Missed an assessment posted a week earlier and had to rush it. Asks other parents when a message is unclear.
-      - title: Parent B · child in class 2
-        text: Uses WhatsApp, phone calls and a monthly in-person meeting. Missed a day-off notice shared only on WhatsApp. Finds language the hardest part, and gets reminders late at night.
-    note:
-      kind: research
-      title: About the sample
-      text: Two parent interviews so far, both with the parent who tracks school at home. Names are withheld to protect participants and their children.
-
-  - heading: What I learned
-    text: '**The problem isn''t too little information. It''s no summary and no way to reply.**'
+  - heading: Listening to parents
+    text: I ran 30-minute interviews with parents of children in classes 1 to 5. Instead of asking for opinions, I asked them to scroll through their real school messages with me and talk about the last time they missed something.
+    stats:
+      - number: "2"
+        label: Parents interviewed
+      - number: "30 min"
+        label: Per interview
+      - number: "3"
+        label: Languages between them
+      - number: "2"
+        label: Important notices missed
     quotes:
       - quote: We have one way of communication. They just post and we do it. We need something responsive.
-        by: Parent A, child in class 4
-    cards:
-      - title: A stream is not a status
-        text: Parents scroll a feed of tasks but never get a picture of how their child is doing. Both had missed something important.
-      - title: Parents want to answer, not just read
-        text: The only ways to reply are a call that may not be returned, or a text that feels too informal for a teacher.
-      - title: Language is a barrier, not a setting
-        text: Parents more at ease in Hindi or Tamil depend on other parents to explain messages and meetings.
-      - title: Timing matters as much as content
-        text: Messages land late at night or with no warning. Nobody knows when the next update will come.
-
-  - heading: Defining the direction
-    text: |-
-      **Design for two people with very little time.** Every screen had to work for a parent who may read slowly or in a second language, and for a teacher rating 40 children.
-
-      > How might we give every parent a clear picture of their child's progress, and a way to respond, without adding work for teachers?
-
-      Four principles came straight out of the interviews and guided every screen:
-    cards:
-      - title: Readable first
-        text: Body text never goes below 15px; anything a parent must understand uses 17px.
-      - title: Never colour alone
-        text: Every status is an icon, a word and a colour, so it reads without colour vision or strong reading skills.
-      - title: Big, calm targets
-        text: Everything tappable is 44 to 48px tall, with space between choices.
-      - title: The parent's language
-        text: One type family covers Latin and Devanagari, so Hindi sits beside English without looking pasted in.
-
-  - heading: Three rounds of design
-    text: |-
-      **From three features, to one loop, to one rhythm.** Each round started by asking what the previous one left a parent unable to do.
-
-      **v1 — three features.** A monthly progress card, a weekly home check and a teacher rating screen. Clear, but each screen stood alone: a parent could see “Needs help” in maths and had nowhere to go next.
-    images:
-      - image: ../../assets/projects/progress-app/v1.webp
-        alt: "Version 1: three separate screens. A parent's November progress card with subject ratings, a weekly home check with three questions, and a teacher rating screen."
-        caption: "**v1 — three separate features.** Each screen worked, but they didn't talk to each other."
-      - image: ../../assets/projects/progress-app/v2.webp
-        alt: "Version 2: a four-step loop diagram above four screens: the progress card with change since October, a meet-a-teacher sheet, the home check with the teacher's task, and the teacher's rating screen showing what the parent shared from home."
-        caption: "**v2 — one parent–teacher loop.** The home check feeds the rating, and the rating suggests who to meet."
-    imageLayout: full
-    textAfter: |-
-      **v2 — one loop.** I connected the screens. Ratings show the change since last month. The teacher's home task comes back to the parent as “Did you try it?”, and the teacher sees those answers before rating. A Needs-help subject suggests the right teacher to meet.
-
-      **v3 — one rhythm.** Dates and deadlines on every screen, a softer “Needs attention” tag, and a new teacher screen that turns a meeting into one activity in the parent's next home check. This closes the loop.
-
-  - heading: The parent–teacher loop
-    text: '**Four steps on one shared calendar.** A fixed rhythm answers “when will I hear?” before anyone asks, and keeps messages out of late evenings.'
-    cards:
-      - title: Parent shares
-        text: A one-minute weekly home check, with “Did you try it?” for each task.
-      - title: Teacher reviews and rates
-        text: Sees “From home this month” beside last month's ratings, then adds new ratings, a short note and next month's home task.
-      - title: Parent acts
-        text: Sees the change since last month, and meets the right teacher.
-      - title: Teacher follows up
-        text: Records what was agreed and sends one activity home, which arrives as a “New” task back in step one.
-    stats:
-      - number: Sundays
-        label: Home check due
-      - number: 30th
-        label: Teacher cards due
-      - number: 1st
-        label: Parents get their card
-      - number: Fridays
-        label: Teacher meetings, 2–3 pm
-
-  - heading: Key design decisions
-    text: For each decision, I've noted what I chose and what I said no to.
-    decisions:
-      - decision: A monthly card, not another feed
-        why: "Both parents missed things because updates arrived as a stream. One card — a one-line summary, a rating per subject, the teacher's note and one thing to do at home — can't be buried. **Rejected:** a chat or timeline. Familiar from WhatsApp, but it would recreate the flood."
-        image: ../../assets/projects/progress-app/progress-card.webp
-        alt: "Parent progress card: a summary that Aarav is better than October in 2 skills and maths needs attention, ratings per subject, a teacher's note, a home task, and buttons to meet a teacher or mark as read."
-      - decision: Three words instead of marks
-        why: "Good, Improving or Needs help, each with its own icon, word and colour, plus whether it went up or down. Parents asked “is my child OK?”, not “what was the score?”, and three options let a teacher rate a whole class in one sitting. **Rejected:** marks or percentages, which are slower to rate and harder to read in a second language."
-        image: ../../assets/projects/progress-app/teacher-rate.webp
-        alt: "Teacher rating screen for Class 2B, 12 of 40 rated, with what the parent shared from home, a three-option rating per subject, tap-to-add notes and next week's home task."
-      - decision: Replies with structure, not open chat
-        why: "Parents reply with “I've read this”, a one-minute home check, or “Meet a teacher” with real free slots, and the teacher for a Needs-help subject is suggested first. In v2 that tag was red and read as a warning about the teacher, so in v3 it's teal. **Rejected:** free messaging, which brings back late-night messages and pressure to reply."
-        image: ../../assets/projects/progress-app/meet-teacher.webp
-        alt: "Meet a teacher sheet: the maths teacher is suggested and tagged needs attention, with options to meet at school or by phone, free time slots and an optional note."
-      - decision: Listen, and switch language, on every screen
-        why: "A Listen button reads each screen aloud, and the language switch sits at the top of every parent screen. Language was the most annoying part of keeping up for one parent, and listening helps anyone who reads slowly. **Rejected:** translation hidden in settings, where the parents who need it most may never find it."
-        image: ../../assets/projects/progress-app/home-check.webp
-        alt: "Weekly home check with a due date, the teacher's task with Did you try it options, a new task from the maths meeting, what the child practised, how practice went and an optional note."
-      - decision: A meeting ends with one thing to do
-        why: "After meeting a parent, the teacher picks one activity and how long it runs. It arrives in the parent's next home check, and the teacher sees whether they tried it. This is the step that turns three features into a loop. **Rejected:** free-text meeting minutes; a parent can't act on a paragraph."
-        image: ../../assets/projects/progress-app/teacher-after-meeting.webp
-        alt: "Teacher meeting notes: the parent's question about mixing up 6 and 9, what was agreed, a choice of activities to add to the home check and a duration."
+        by: Parent of a class 4 child
     note:
-      kind: assumption
-      title: Assumption to test
-      text: That three ratings give parents enough detail. Some may want to know *why* a subject needs help, which could need a short reason per rating.
+      kind: research
+      title: Small sample
+      text: Two parents is a start, not proof. I haven't interviewed teachers yet, so the teacher side is based on assumptions I still need to check.
 
-  - heading: Design system
+  - heading: What surprised me
+    cards:
+      - title: More messages made things worse
+        text: One parent missed an assessment because it was posted a week earlier, under a pile of newer messages.
+      - title: Parents want to reply, politely
+        text: A call may not be returned, and texting a teacher can feel rude. There's no middle option.
+      - title: Language came up before anything else
+        text: One parent called it the most annoying part. Another asks other parents what messages mean.
+      - title: Nobody knows when the next update is
+        text: Reminders come late at night or not at all, so parents check all the time.
+
+  - heading: Deciding what to build
     text: |-
-      **Calm colour, generous type.** I built the foundations before the screens so the parent and teacher views feel like one product. Deep teal is the brand: calm and trustworthy. Marigold is a small warm accent and is never used for a status. Status colours differ in lightness as well as hue, and always come with an icon and a word.
+      > **Problem statement.** Parents of young children get lots of school messages but no clear picture of how their child is doing, and no easy way to respond. Teachers have little time to give them one.
+
+      
+      **How might we…**
+
+      - give a parent one clear picture of their child's progress each month?
+      - let parents respond without turning teachers into a help desk?
+      - make every update readable in the parent's own language?
+
+  - heading: Who else is trying
+    text: I looked at four popular parent–teacher apps. Most are built for **sending messages**. Few give parents a regular summary of progress, and only one puts translation at the centre.
+    cards:
+      - title: ClassDojo
+        text: Class updates, photos and messaging. Good for daily moments, not a monthly picture.
+      - title: Remind
+        text: Fast announcements and messages. Still a feed.
+      - title: ParentSquare
+        text: School-wide notices and documents. Built for the school office.
+      - title: TalkingPoints
+        text: Translated messaging. Strong on language, but still chat.
+    note:
+      kind: research
+      title: The gap
+      text: A short, regular progress summary, in the parent's language, with a structured way to reply.
+
+  - heading: First ideas
+    text: |-
+      I sketched two simple flows:
+
+      - **Parent:** open the card → see what changed → do one thing at home → reply or book a meeting.
+      - **Teacher:** see what happened at home → rate each subject in a tap → add a note → move to the next child.
+
+      **What I left out on purpose:** open chat (late-night messages), marks and percentages (slow to rate, hard to read), and daily updates (more noise).
+
+  - heading: The choices that shaped it
+    decisions:
+      - decision: A monthly card, not a feed
+        why: "Both parents missed things because updates came as a stream. One card replaces the last, so nothing gets buried. **Trade-off:** less day-to-day detail."
+        image: ../../assets/projects/progress-app/progress-card-phone.webp
+        alt: Parent progress card.
+      - decision: Three words, not marks
+        why: "Good, Improving or Needs help, each with its own icon and colour. Easy to read and quick to rate. **Trade-off:** less precise than a score."
+        image: ../../assets/projects/progress-app/teacher-rate-phone.webp
+        alt: Teacher rating screen with three options per subject.
+      - decision: Set replies, not open chat
+        why: "“I've read this”, a one-minute home check, or book a meeting. **Trade-off:** parents can't ask anything they like, any time."
+        image: ../../assets/projects/progress-app/meet-teacher-phone.webp
+        alt: Meet a teacher sheet with the maths teacher suggested first.
+      - decision: Listen and language on every screen
+        why: "Language was the biggest pain, so it's never more than one tap away. **Trade-off:** every string needs translating."
+        image: ../../assets/projects/progress-app/home-check-phone.webp
+        alt: Weekly home check with a Listen button and language switch.
+      - decision: Every meeting ends with one task
+        why: "The teacher picks one activity and it appears in the parent's next home check. **Trade-off:** one more step for the teacher after a meeting."
+        image: ../../assets/projects/progress-app/teacher-after-meeting-phone.webp
+        alt: Teacher meeting notes with an activity to send home.
+
+  - heading: Three rounds of review
+    text: Each round started with one question — *what can't the parent do yet?*
+    images:
+      - image: ../../assets/projects/progress-app/v1-card-phone.webp
+        alt: Version 1 progress card with ratings only and Book slot and Seen buttons.
+        caption: "**v1.** Ratings only. A parent sees “Needs help” and has nowhere to go."
+      - image: ../../assets/projects/progress-app/progress-card-phone.webp
+        alt: Version 3 progress card with change since October, Meet a teacher and I've read this buttons.
+        caption: "**v3.** Shows what changed, who to meet, and when the next card comes."
+    imageLayout: side-by-side
+    cards:
+      - title: v2 · Change since last month
+        text: Each subject now says if it went up, down or stayed the same.
+      - title: v2 · Home check feeds the rating
+        text: Teachers see what happened at home before they rate.
+      - title: v2 · Meet the right teacher
+        text: A Needs-help subject suggests that subject's teacher.
+      - title: v3 · Dates everywhere
+        text: Due dates on the home check, card dates for teachers and parents.
+      - title: v3 · Softer tag
+        text: The red “Suggested” tag looked like a warning about the teacher. Now it's teal.
+      - title: v3 · After the meeting
+        text: A new teacher screen sends one activity home, which closes the loop.
+    textAfter: The result is one loop on a calendar everyone knows.
+
+  - heading: How it all connects
+    images:
+      - image: ../../assets/projects/progress-app/loop.webp
+        alt: "Four steps: parent shares a home check, teacher rates, parent acts on the card, teacher sends one activity home. Dates: Sunday, 30th, 1st, Friday 2–3 pm."
+    imageLayout: full
+    text: "**For example:** Aarav's card says maths needs help. His parent books Mr. Verma for Friday and writes “He mixes up 6 and 9.” After the meeting, Mr. Verma sends a 6-or-9 card game. It shows up in Sunday's home check, and his parent ticks “A little”."
+
+  - heading: The final design
+    text: Four screens, numbered so you can follow along.
+    images:
+      - image: ../../assets/projects/progress-app/progress-card-annotated.webp
+        alt: Progress card with four numbered markers.
+        caption: "**Progress card.** 1 Listen reads it aloud · 2 one-line summary first · 3 change since last month · 4 the teacher's note in plain words."
+      - image: ../../assets/projects/progress-app/home-check-annotated.webp
+        alt: Weekly home check with four numbered markers.
+        caption: "**Home check.** 1 a clear due date · 2 “Did you try it?” · 3 the task from the meeting, marked New · 4 tap, don't type."
+      - image: ../../assets/projects/progress-app/teacher-rate-annotated.webp
+        alt: Teacher rating screen with four numbered markers.
+        caption: "**Rate a child.** 1 how many are done · 2 when cards are due · 3 what happened at home · 4 one tap per subject."
+      - image: ../../assets/projects/progress-app/meet-teacher-annotated.webp
+        alt: Meet a teacher sheet with four numbered markers.
+        caption: "**Meet a teacher.** 1 the right teacher suggested · 2 at school or by phone · 3 only real free slots · 4 an optional note so the teacher can prepare."
+    imageLayout: side-by-side
+
+  - heading: The design system
+    text: Built before the screens, so parent and teacher views feel like one app. Deep teal for calm, marigold for small highlights.
     colors:
       - name: Brand teal
         hex: "#0F766E"
-      - name: Marigold accent
+      - name: Marigold
         hex: "#FBBF24"
       - name: Good
         hex: "#166534"
@@ -172,35 +186,33 @@ sections:
       - name: Needs help
         hex: "#991B1B"
     cards:
-      - title: Type
-        text: Mukta for everything, covering Latin and Devanagari. Body large is 17/26; nothing important is smaller than 15px.
-      - title: Spacing
-        text: 4px base. 16 inside cards, 24 between sections, 8 between related items.
-      - title: Shape
-        text: Radius 8, 12 and 16. Chips and badges are fully rounded so the app feels friendly.
-      - title: Icons
-        text: Outline icons on a 24px grid with a 2px stroke, recoloured through one variable.
+      - title: Readable first
+        text: Nothing a parent must understand is smaller than 15px.
+      - title: Never colour alone
+        text: Every status has an icon and a word too.
+      - title: Big, calm targets
+        text: Every button is 44–48px tall.
+      - title: The parent's language
+        text: Mukta covers English and Hindi in one type family.
 
-  - heading: Reflection
+  - heading: Checking the design
+    text: I haven't tested this with parents or teachers yet. Before calling it done, these are the sessions I'd run.
     cards:
-      - title: Screens aren't the product; the loop is
-        text: v1 looked finished. Only when I asked “what does the parent do next?” did I see that each screen was a dead end.
-      - title: A colour can say the wrong thing
-        text: Red on a suggested teacher read as a warning about the teacher. I now check words and colours together.
-      - title: The second user decides if it works
-        text: If rating 40 children feels slow, teachers skip it and parents get nothing. I designed the teacher screen as carefully as the parent's.
-      - title: Two interviews is a start, not proof
-        text: The patterns were strong, but I only spoke to parents. The teacher side rests on assumptions I still need to check.
+      - title: Parents, in two languages
+        text: Can they say how their child is doing after one read, in English and in Hindi?
+      - title: Teachers, a full class
+        text: How long does it take to rate 40 children?
+      - title: The whole loop
+        text: Does a meeting turn into a task that a parent actually tries?
 
-  - heading: What's next
-    text: Moderated sessions with the prototype — parents reading the card in English and in Hindi, and teachers rating a full class. These are the signals I'd use to judge whether it works.
+  - heading: What I'd measure
     cards:
-      - title: Understands the card
-        text: A parent can say how their child is doing, and what to do at home, after one read.
-      - title: Fast for teachers
-        text: Time to rate one child, and a class of 40, compared with how they report today.
-      - title: The loop gets used
-        text: Share of home checks sent by Sunday, and of Needs-help subjects that lead to a meeting.
-      - title: Fewer missed items
-        text: How many notices or assessments a parent misses in a month, before and after.
+      - title: Cards read
+        text: Share of parents who tap “I've read this” within two days.
+      - title: Home checks in
+        text: Share sent by Sunday each week.
+      - title: Needs help → meeting
+        text: How often a Needs-help subject leads to a booked meeting.
+      - title: Fewer missed notices
+        text: Missed items per month, before and after.
 ---
