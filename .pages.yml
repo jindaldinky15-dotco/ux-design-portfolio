@@ -182,6 +182,20 @@ content:
                   media: images
                   path: src/assets/projects
               - { name: alt, label: Describe the screen (for screen readers), type: string }
+          - name: screens
+            label: Annotated screens (shown one at a time, notes beside the screen)
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Screen name, type: string, required: true }
+              - name: image
+                label: Screen with numbered markers
+                type: image
+                options:
+                  media: images
+                  path: src/assets/projects
+              - { name: alt, label: Describe the screen (for screen readers), type: string }
+              - { name: notes, label: "Notes, in the same order as the numbers", type: string, list: true }
           - name: textAfter
             label: More text (shown after the images, numbers and cards)
             type: rich-text
