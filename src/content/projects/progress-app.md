@@ -215,4 +215,17 @@ sections:
         text: How often a Needs-help subject leads to a booked meeting.
       - title: Fewer missed notices
         text: Missed items per month, before and after.
+
+  - heading: What I learned
+    cards:
+      - title: The loop is the product
+        text: v1 looked finished, but every screen was a dead end. Asking “what does the parent do next?” is what joined them up.
+      - title: Design for the busier user too
+        text: If rating 40 children feels slow, teachers skip it and parents get nothing. The teacher screen mattered as much as the parent's.
+      - title: Colour says things you didn't mean
+        text: A red “Suggested” tag made the teacher look like the problem. I now check every colour against the words beside it.
+      - title: Less detail can be more useful
+        text: Three ratings felt too simple at first. They're what make the card quick to read and quick to fill in.
+      - title: Real messages beat opinions
+        text: Scrolling through parents' actual WhatsApp groups showed problems they'd never have listed when asked.
 ---
