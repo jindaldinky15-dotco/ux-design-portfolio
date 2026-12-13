@@ -213,16 +213,6 @@ sections:
       - title: The parent's language
         text: Mukta covers English and Hindi in one type family.
 
-  - heading: Checking the design
-    text: I haven't tested this with parents or teachers yet. Before calling it done, these are the sessions I'd run.
-    cards:
-      - title: Parents, in two languages
-        text: Can they say how their child is doing after one read, in English and in Hindi?
-      - title: Teachers, a full class
-        text: How long does it take to rate 40 children?
-      - title: The whole loop
-        text: Does a meeting turn into a task that a parent actually tries?
-
   - heading: What I'd measure
     cards:
       - title: Cards read
