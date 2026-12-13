@@ -155,21 +155,40 @@ sections:
     text: "**For example:** Aarav's card says maths needs help. His parent books Mr. Verma for Friday and writes “He mixes up 6 and 9.” After the meeting, Mr. Verma sends a 6-or-9 card game. It shows up in Sunday's home check, and his parent ticks “A little”."
 
   - heading: The final design
-    text: Four screens, numbered so you can follow along.
-    images:
-      - image: ../../assets/projects/progress-app/progress-card-annotated.webp
+    text: Four screens. Pick one to see what each number on it does.
+    screens:
+      - title: Progress card
+        image: ../../assets/projects/progress-app/progress-card-annotated.webp
         alt: Progress card with four numbered markers.
-        caption: "**Progress card.** 1 Listen reads it aloud · 2 one-line summary first · 3 change since last month · 4 the teacher's note in plain words."
-      - image: ../../assets/projects/progress-app/home-check-annotated.webp
+        notes:
+          - "**Listen.** Reads the whole card aloud, for parents who find long text hard."
+          - "**One-line summary first.** The answer to “how is my child doing?” before any detail."
+          - "**Change since last month.** Shows direction, not just a score."
+          - "**The teacher's note in plain words.** No grades or school jargon."
+      - title: Home check
+        image: ../../assets/projects/progress-app/home-check-annotated.webp
         alt: Weekly home check with four numbered markers.
-        caption: "**Home check.** 1 a clear due date · 2 “Did you try it?” · 3 the task from the meeting, marked New · 4 tap, don't type."
-      - image: ../../assets/projects/progress-app/teacher-rate-annotated.webp
+        notes:
+          - "**A clear due date.** Parents know when the teacher will look at it."
+          - "**“Did you try it?”** A simple question, not a report to write."
+          - "**The task from the meeting, marked New.** What was agreed shows up here on its own."
+          - "**Tap, don't type.** Answering takes a few seconds."
+      - title: Rate a child
+        image: ../../assets/projects/progress-app/teacher-rate-annotated.webp
         alt: Teacher rating screen with four numbered markers.
-        caption: "**Rate a child.** 1 how many are done · 2 when cards are due · 3 what happened at home · 4 one tap per subject."
-      - image: ../../assets/projects/progress-app/meet-teacher-annotated.webp
+        notes:
+          - "**How many are done.** The teacher sees how much of the class is left."
+          - "**When cards are due.** One date for the whole class."
+          - "**What happened at home.** The parent's answer sits next to the rating."
+          - "**One tap per subject.** Rating a class stays quick."
+      - title: Meet a teacher
+        image: ../../assets/projects/progress-app/meet-teacher-annotated.webp
         alt: Meet a teacher sheet with four numbered markers.
-        caption: "**Meet a teacher.** 1 the right teacher suggested · 2 at school or by phone · 3 only real free slots · 4 an optional note so the teacher can prepare."
-    imageLayout: side-by-side
+        notes:
+          - "**The right teacher suggested.** Picked from the subject that needs attention."
+          - "**At school or by phone.** For parents who can't take time off work."
+          - "**Only real free slots.** No back-and-forth to find a time."
+          - "**An optional note.** So the teacher can prepare before the meeting."
 
   - heading: The design system
     text: Built before the screens, so parent and teacher views feel like one app. Deep teal for calm, marigold for small highlights.

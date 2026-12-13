@@ -2,7 +2,7 @@
 /**
  * Draws one case-study section from the editor's form fields.
  * Order on the page: heading → text → images → numbers → colours →
- * quotes → cards → decisions → more text → note.
+ * quotes → cards → decisions → annotated screens → more text → note.
  */
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
@@ -112,6 +112,41 @@ const noteLabels = { research: 'From research', assumption: 'Assumption to test'
     ))
   }
 
+  {
+    s.screens && s.screens.length > 0 && (
+      <div class="screens" data-screens>
+        <div class="screens-tabs" role="tablist" aria-label="Screens">
+          {s.screens.map((sc, i) => (
+            <button type="button" role="tab" id={`${slugify(s.heading)}-tab-${i}`} aria-controls={`${slugify(s.heading)}-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {sc.title}
+            </button>
+          ))}
+        </div>
+        {s.screens.map((sc, i) => (
+          <div class="screen" role="tabpanel" id={`${slugify(s.heading)}-panel-${i}`} aria-labelledby={`${slugify(s.heading)}-tab-${i}`} hidden={i !== 0}>
+            <figure class="screen-shot">
+              <Image src={sc.image} alt={sc.alt ?? ''} widths={[360, 560, 760]} sizes="(min-width: 44rem) 19rem, 80vw" />
+            </figure>
+            <div class="screen-copy">
+              <span class="label label--signal">Screen {i + 1} of {s.screens!.length}</span>
+              <h3>{sc.title}</h3>
+              <ol class="screen-notes">
+                {sc.notes.map((t) => (
+                  <li><span set:html={mdInline(t)} /></li>
+                ))}
+              </ol>
+              <div class="screen-nav">
+                <button type="button" data-step="-1" disabled={i === 0} aria-label="Previous screen">←</button>
+                <button type="button" data-step="1" disabled={i === s.screens!.length - 1} aria-label="Next screen">→</button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
   {s.textAfter && <div class="cs-text" set:html={md(s.textAfter)} />}
 
   {
@@ -123,3 +158,29 @@ const noteLabels = { research: 'From research', assumption: 'Assumption to test'
     )
   }
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-screens]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    let current = 0;
+    const show = (i: number, focus = false) => {
+      current = Math.max(0, Math.min(tabs.length - 1, i));
+      tabs.forEach((t, j) => {
+        t.setAttribute('aria-selected', String(j === current));
+        t.tabIndex = j === current ? 0 : -1;
+      });
+      panels.forEach((p, j) => (p.hidden = j !== current));
+      if (focus) tabs[current].focus();
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    root.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k === 'ArrowRight') show(current + 1, true);
+      else if (k === 'ArrowLeft') show(current - 1, true);
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => show(current + Number(b.dataset.step))),
+    );
+  });
+</script>

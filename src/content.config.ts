@@ -31,6 +31,9 @@ const projects = defineCollection({
           }),
         )
         .nullish(),
+      screens: z
+        .array(z.object({ title: z.string(), image: image(), alt: str, notes: z.array(z.string()) }))
+        .nullish(),
       textAfter: str,
       note: z
         .object({ kind: z.enum(['research', 'assumption', 'planned']).nullish(), title: str, text: str })
