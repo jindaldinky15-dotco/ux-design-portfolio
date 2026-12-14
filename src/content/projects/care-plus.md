@@ -41,6 +41,35 @@ sections:
       - title: Finding the right specialist
         text: Matching a specialist's location, clinic hours and free slots to your needs takes real effort.
 
+  - heading: How I worked
+    text: Eight weeks in five phases, from listening to patients to testing a working prototype.
+    cards:
+      - title: "Weeks 1–2 · Research"
+        text: Interviews with patients and families, a survey, and a short research deck.
+      - title: "Week 3 · Define"
+        text: Affinity mapping, the Double Diamond, a competitor review and personas.
+      - title: "Week 4 · Ideate"
+        text: Mind mapping and Crazy 8s to explore solutions.
+      - title: "Weeks 5–6 · Flows and design"
+        text: Task flows, low-fidelity wireframes, then high-fidelity screens.
+      - title: "Weeks 7–8 · Test"
+        text: A working prototype in Figma Make and usability sessions with 3 people.
+
+  - heading: What other apps do
+    text: I compared Practo, Tata 1mg, Apollo 24/7 and MediBuddy on five things that matter to patients. None of them puts emergencies within easy reach, and none uses recommendations from people you know.
+    images:
+      - image: ../../assets/projects/care-plus/competitor-matrix.webp
+        alt: "Competitor matrix comparing CarePlus with Practo, Tata 1mg, Apollo 24/7 and MediBuddy on live queue status, a 3-step emergency SOS, peer recommendations, upfront fees and natural-language symptom search. The competitors show static slot estimates, emergency buried in menus or missing, anonymous reviews, booking surcharges and rigid dropdown menus."
+        caption: Where existing apps fall short, and where CarePlus could be different.
+    imageLayout: full
+    cards:
+      - title: Building trust in doctors
+        text: A 4.9-star rating gets ignored if people suspect fake reviews. Show which of your contacts have visited the doctor instead.
+      - title: Faster emergency access
+        text: Existing apps take 4 to 6 levels of navigation to reach help. CarePlus puts emergency help one tap from anywhere.
+      - title: Simpler discovery
+        text: Let people describe the problem in their own words, then refine with filters.
+
   - heading: Research
     text: |-
       I ran **8 semi-structured interviews** with patients and their family members, and a short survey about how people find doctors and where a visit loses time.
@@ -95,21 +124,6 @@ sections:
       I focused the design on the first, and on the trust and discovery problems that lead to it.
 
       **How might we** make getting help fast in an emergency, and make choosing a doctor feel safe without asking around for days?
-
-  - heading: What other apps do
-    text: I compared Practo, Tata 1mg, Apollo 24/7 and MediBuddy on five things that came up in research. None of them puts emergencies within easy reach, and none uses recommendations from people you know.
-    images:
-      - image: ../../assets/projects/care-plus/competitor-matrix.webp
-        alt: "Competitor matrix comparing CarePlus with Practo, Tata 1mg, Apollo 24/7 and MediBuddy on live queue status, a 3-step emergency SOS, peer recommendations, upfront fees and natural-language symptom search. The competitors show static slot estimates, emergency buried in menus or missing, anonymous reviews, booking surcharges and rigid dropdown menus."
-        caption: Where existing apps fall short, and where CarePlus could be different.
-    imageLayout: full
-    cards:
-      - title: Building trust in doctors
-        text: A 4.9-star rating gets ignored if people suspect fake reviews. Show which of your contacts have visited the doctor instead.
-      - title: Faster emergency access
-        text: Existing apps take 4 to 6 levels of navigation to reach help. CarePlus puts emergency help one tap from anywhere.
-      - title: Simpler discovery
-        text: Let people describe the problem in their own words, then refine with filters.
 
   - heading: Ideas and flows
     text: |-
