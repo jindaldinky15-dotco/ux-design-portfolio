@@ -22,7 +22,7 @@ tldr:
   problem: Parents hear about school through busy WhatsApp groups. They miss notices, can't easily reply, and some struggle with English.
   did: Interviewed parents, looked at four existing apps, and designed three rounds that joined three separate screens into one parent–teacher loop.
   outcome: Five screens for parents and teachers and a small design system, ready to test.
-order: 0
+order: 1
 draft: false
 sections:
   - heading: A phone full of school messages
