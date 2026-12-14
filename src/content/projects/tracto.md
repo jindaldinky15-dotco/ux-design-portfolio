@@ -23,7 +23,7 @@ tldr:
   problem: Busy professionals want to stay healthy, but tracking sleep, food, water and exercise in separate places feels like extra work.
   did: Looked at existing tracking apps, sketched eight concepts, and designed three core screens and a small design system in seven days.
   outcome: One app for activity, nutrition, hydration, sleep and recovery, where each key number comes with a next step.
-order: 2
+order: 1
 draft: false
 sections:
   - heading: The problem

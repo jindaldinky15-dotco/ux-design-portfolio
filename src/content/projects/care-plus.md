@@ -25,7 +25,7 @@ tldr:
   problem: People in cities rely on friends and family to find a doctor, and in an emergency they often don't know which doctor is available right now.
   did: Ran 8 interviews and a survey, compared 4 healthcare apps, designed 3 core flows, built a working prototype and tested it with 3 people.
   outcome: All 3 participants completed both tasks. Testing showed the Emergency button was hard to find, which shaped the next round of changes.
-order: 0
+order: 2
 draft: false
 sections:
   - heading: The problem
